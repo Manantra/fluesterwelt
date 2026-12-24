@@ -117,7 +117,7 @@ export class App {
 
   /** True once the microphone has failed in a way the teacher must resolve. */
   get blocked() {
-    return ["denied", "busy", "missing", "unsupported"].includes(
+    return ["denied", "unreadable", "missing", "unsupported"].includes(
       this.microphone.status,
     );
   }

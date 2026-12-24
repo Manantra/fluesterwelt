@@ -228,8 +228,8 @@ export const deUi = {
   "blocked.title": "Die Tiere müssen den Raum hören können",
   "blocked.denied":
     "Der Browser hat den Zugriff auf das Mikrofon blockiert. Klicke in der Adressleiste auf das Schloss- oder Kamerasymbol, erlaube den Mikrofonzugriff und versuche es erneut.",
-  "blocked.busy":
-    "Ein anderes Programm verwendet gerade das Mikrofon, zum Beispiel eine Videokonferenz. Beende es dort und versuche es erneut.",
+  "blocked.unreadable":
+    "Das Mikrofon lässt sich gerade nicht öffnen. Vielleicht verwendet es ein anderes Programm, zum Beispiel eine Videokonferenz. Schließe dieses Programm oder prüfe den Anschluss und versuche es erneut.",
   "error.missing": "Seite nicht gefunden",
   "error.missingHint": "Diese Adresse gibt es nicht oder nicht mehr.",
   "error.failed": "Etwas ist schiefgelaufen",

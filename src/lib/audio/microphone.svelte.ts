@@ -17,8 +17,8 @@ export type MicrophoneStatus =
   | "on"
   /** Permission refused. */
   | "denied"
-  /** Allowed, but another program is holding on to it. */
-  | "busy"
+  /** Allowed, but it will not open: in use elsewhere, or a system fault. */
+  | "unreadable"
   /** The chosen device has gone away, or there is no input at all. */
   | "missing"
   /** No getUserMedia or no AudioContext in this browser. */
@@ -187,7 +187,7 @@ export class Microphone {
         name === "NotFoundError" || name === "OverconstrainedError"
           ? "missing"
           : name === "NotReadableError"
-            ? "busy"
+            ? "unreadable"
             : "denied";
       return false;
     }
