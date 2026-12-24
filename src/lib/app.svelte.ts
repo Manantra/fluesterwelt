@@ -13,6 +13,7 @@ import { notes } from "$lib/notes/notes.svelte";
 import { RoomMonitor } from "$lib/noise/roomMonitor.svelte";
 import { isAvailable, SCENES } from "$lib/scenes";
 import { DEFAULT_SCENE, type SceneId } from "$lib/scenes/types";
+import { heardMs } from "$lib/session/arrivalClock";
 import { Session } from "$lib/session/session.svelte";
 import { sightings } from "$lib/session/sightings.svelte";
 import { settings } from "$lib/settings/settings.svelte";
@@ -116,7 +117,7 @@ export class App {
 
   /** True once the microphone has failed in a way the teacher must resolve. */
   get blocked() {
-    return ["denied", "missing", "unsupported"].includes(
+    return ["denied", "busy", "missing", "unsupported"].includes(
       this.microphone.status,
     );
   }
@@ -196,7 +197,7 @@ export class App {
     this.#lastTick = performance.now();
     const step = () => {
       const now = performance.now();
-      const delta = now - this.#lastTick;
+      const delta = heardMs(now - this.#lastTick);
       this.#lastTick = now;
 
       // While the chime rings the Scene simply holds, as while calibrating:
