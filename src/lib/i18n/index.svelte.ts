@@ -242,8 +242,8 @@ const en = {
     "blocked.title": "The animals need to hear the room",
     "blocked.denied":
       "This browser blocked access to the microphone. Click the padlock or camera icon in the address bar, allow the microphone, then try again.",
-    "blocked.busy":
-      "Another program is using the microphone, such as a video call. Close it there, then try again.",
+    "blocked.unreadable":
+      "The microphone could not be opened. Another program may be using it, such as a video call. Close that program or check the connection, then try again.",
     "error.missing": "Page not found",
     "error.missingHint": "This address does not exist, or no longer does.",
     "error.failed": "Something went wrong",
@@ -877,8 +877,8 @@ const es = {
     "blocked.title": "Los animales necesitan oír el aula",
     "blocked.denied":
       "Este navegador bloqueó el acceso al micrófono. Haz clic en el candado o en el icono de la cámara de la barra de direcciones, permite el micrófono y vuelve a intentarlo.",
-    "blocked.busy":
-      "Otro programa está usando el micrófono, por ejemplo una videollamada. Ciérralo y vuelve a intentarlo.",
+    "blocked.unreadable":
+      "No se pudo abrir el micrófono. Puede que otro programa lo esté usando, por ejemplo una videollamada. Cierra ese programa o revisa la conexión y vuelve a intentarlo.",
     "error.missing": "Página no encontrada",
     "error.missingHint": "Esta dirección no existe o ya no está disponible.",
     "error.failed": "Algo salió mal",
@@ -1482,8 +1482,8 @@ const fr = {
     "blocked.title": "Les animaux ont besoin d’entendre la classe",
     "blocked.denied":
       "Ce navigateur a bloqué l’accès au micro. Cliquez sur le cadenas ou l’icône de caméra dans la barre d’adresse, autorisez le micro, puis réessayez.",
-    "blocked.busy":
-      "Un autre programme utilise le micro, par exemple un appel vidéo. Fermez-le, puis réessayez.",
+    "blocked.unreadable":
+      "Impossible d’ouvrir le micro. Un autre programme l’utilise peut-être, par exemple un appel vidéo. Fermez ce programme ou vérifiez le branchement, puis réessayez.",
     "error.missing": "Page introuvable",
     "error.missingHint": "Cette adresse n’existe pas ou plus.",
     "error.failed": "Un problème est survenu",

@@ -136,7 +136,7 @@ describe("starting the microphone", () => {
 
   const failures = [
     ["NotAllowedError", "denied"],
-    ["NotReadableError", "busy"],
+    ["NotReadableError", "unreadable"],
     ["NotFoundError", "missing"],
     ["OverconstrainedError", "missing"],
   ] as const;
