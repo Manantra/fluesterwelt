@@ -97,3 +97,16 @@ export function advanceArrivalClock(
     arrived: true,
   };
 }
+
+/** Longest gap between frames that still counts as listening. */
+const MAX_HEARD_MS = 250;
+
+/**
+ * How much of the time since the last frame the room was really heard. A
+ * hidden tab or a sleeping laptop draws no frames, so a long gap is time
+ * nobody listened to: counted as Quiet, it would bring a whole lesson's
+ * Creatures out at once when the teacher came back.
+ */
+export function heardMs(deltaMs: number): number {
+  return Math.min(deltaMs, MAX_HEARD_MS);
+}

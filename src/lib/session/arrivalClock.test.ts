@@ -3,6 +3,7 @@ import {
   ARRIVAL_JITTER,
   advanceArrivalClock,
   createArrivalClock,
+  heardMs,
   nextTargetMs,
   TEASER_MAX_MS,
   TEASER_MIN_MS,
@@ -180,5 +181,30 @@ describe("nextTargetMs", () => {
 
   it("is the plain interval when the random source sits mid-band", () => {
     expect(nextTargetMs(FIVE_MINUTES, noJitter)).toBe(FIVE_MINUTES);
+  });
+});
+
+describe("heardMs", () => {
+  it("counts an ordinary frame in full", () => {
+    expect(heardMs(16)).toBe(16);
+  });
+
+  it("brings nothing out for time the tab was hidden or asleep", () => {
+    let clock = createArrivalClock(FIVE_MINUTES, () => 0.5);
+    const deltas = [50 * 60_000, ...Array.from({ length: 100 }, () => 16)];
+    let arrivals = 0;
+    for (const delta of deltas) {
+      const step = advanceArrivalClock(
+        clock,
+        heardMs(delta),
+        true,
+        FIVE_MINUTES,
+        () => 0.5,
+      );
+      clock = step.clock;
+      if (step.arrived) arrivals += 1;
+    }
+    expect(arrivals).toBe(0);
+    expect(clock.bankedMs).toBeLessThan(3_000);
   });
 });

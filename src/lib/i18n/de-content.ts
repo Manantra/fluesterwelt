@@ -147,7 +147,7 @@ export const deFacts = {
   basilemys:
     "Eine Landschildkröte mit flachem, breitem Panzer und einer rauen, narbigen Oberfläche.",
   avisaurus:
-    "Ein sogenannter Gegenvogel. Diese Vogelgruppe war zur Dinosaurierzeit sehr verbreitet und starb zusammen mit den nicht flugfähigen Dinosauriern aus.",
+    "Ein sogenannter Gegenvogel. Diese Vogelgruppe war zur Dinosaurierzeit sehr verbreitet und starb zusammen mit den übrigen Dinosauriern aus.",
   pectinodon:
     "Sein Name bedeutet „Kammzahn“ und bezieht sich auf die großen Zacken an seinen Zähnen. Von diesem Tier sind fast nur Zähne bekannt.",
   acheroraptor:

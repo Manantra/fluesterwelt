@@ -4,7 +4,7 @@
 
 Die Benutzeroberfläche ist vollständig auf Deutsch übersetzt. Deutsch ist bei einem ersten Besuch voreingestellt; Englisch, Spanisch und Französisch bleiben auswählbar. Die Mikrofonlautstärke wird im Browser gemessen, ohne Tonaufnahmen zu speichern oder zu übertragen.
 
-**Technik:** Svelte 5, SvelteKit, TypeScript. Für einen lokalen Start `npm install` und `npm run dev`, für einen statischen Produktionsbuild `npm run build`. Die erstellten Dateien liegen unter `build/` und benötigen für den Mikrofonzugriff beim Hosting HTTPS.
+**Technik:** Svelte 5, SvelteKit, TypeScript. Für einen lokalen Start `bun install` und `bun run dev`, für einen statischen Produktionsbuild `bun run build`. Die erstellten Dateien liegen unter `build/` und benötigen für den Mikrofonzugriff beim Hosting HTTPS.
 
 ## Vor dem öffentlichen Start
 
