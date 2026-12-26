@@ -26,7 +26,7 @@
 </script>
 
 <div
-  class="w-64 max-w-full space-y-1.5 rounded-2xl bg-white/95 px-3 py-2 shadow-lg"
+  class="w-max max-w-full min-w-64 space-y-1.5 rounded-2xl bg-white/95 px-3 py-2 shadow-lg"
   role="group"
   aria-label={t("settings.meter")}
 >
@@ -45,11 +45,17 @@
           : 'bg-emerald-500'}"
         aria-hidden="true"
       ></span>
-      <span class="truncate"
-        >{tooLoud
-          ? tIn(sceneId, "meter.paused")
-          : tIn(sceneId, "meter.arriving")}</span
-      >
+      <!-- Both wordings share one spot, so the meter is always as wide as the
+           longer one and never changes size when the room gets loud. -->
+      <span class="grid min-w-0">
+        {#each ["meter.arriving", "meter.paused"] as const as key (key)}
+          <span
+            class="col-start-1 row-start-1 truncate"
+            class:invisible={tooLoud !== (key === "meter.paused")}
+            >{tIn(sceneId, key)}</span
+          >
+        {/each}
+      </span>
     </span>
   </div>
   <MeterBar {level} {goal} {tooLoud} class="h-4 rounded-md" />

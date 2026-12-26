@@ -15,9 +15,13 @@
   const message = $derived(
     {
       denied: t("blocked.denied"),
+      unreadable: t("blocked.unreadable"),
       missing: t("blocked.missing"),
       unsupported: t("blocked.unsupported"),
-    }[app.microphone.status as "denied" | "missing" | "unsupported"] ?? "",
+    }[
+      app.microphone.status as
+        "denied" | "unreadable" | "missing" | "unsupported"
+    ] ?? "",
   );
 </script>
 

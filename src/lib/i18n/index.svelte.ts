@@ -242,6 +242,12 @@ const en = {
     "blocked.title": "The animals need to hear the room",
     "blocked.denied":
       "This browser blocked access to the microphone. Click the padlock or camera icon in the address bar, allow the microphone, then try again.",
+    "blocked.unreadable":
+      "The microphone could not be opened. Another program may be using it, such as a video call. Close that program or check the connection, then try again.",
+    "error.missing": "Page not found",
+    "error.missingHint": "This address does not exist, or no longer does.",
+    "error.failed": "Something went wrong",
+    "error.failedHint": "Please reload the page or go back to FlüsterWelt.",
     "blocked.missing":
       "That microphone is no longer available. Choose a different one below and try again.",
     "blocked.unsupported":
@@ -330,7 +336,7 @@ const en = {
       "A computer with a microphone and an up-to-date web browser such as Chrome, Edge, Firefox or Safari. Laptops, Chromebooks and interactive whiteboards all work. It is designed for a projector or large screen, but it runs on a tablet or phone too.",
     "guide.faq.languages.q": "Which languages does it support?",
     "guide.faq.languages.a":
-      "English, Spanish and French. It follows the browser's language, and you can change it from the menu at the top of the screen.",
+      "German, English, Spanish and French. It starts in German, and you can change it with the language button at the bottom left of the screen.",
     "guide.faq.meter.q": "How is it different from a noise meter?",
     "guide.faq.meter.a":
       "A noise meter shows the class how loud they are, which can turn getting louder into a game. FlüsterWelt shows only a peaceful scene that slowly fills with animals, so the reward for quiet work is what the class sees, and there is no score to beat.",
@@ -871,6 +877,12 @@ const es = {
     "blocked.title": "Los animales necesitan oír el aula",
     "blocked.denied":
       "Este navegador bloqueó el acceso al micrófono. Haz clic en el candado o en el icono de la cámara de la barra de direcciones, permite el micrófono y vuelve a intentarlo.",
+    "blocked.unreadable":
+      "No se pudo abrir el micrófono. Puede que otro programa lo esté usando, por ejemplo una videollamada. Cierra ese programa o revisa la conexión y vuelve a intentarlo.",
+    "error.missing": "Página no encontrada",
+    "error.missingHint": "Esta dirección no existe o ya no está disponible.",
+    "error.failed": "Algo salió mal",
+    "error.failedHint": "Vuelve a cargar la página o regresa a FlüsterWelt.",
     "blocked.missing":
       "Ese micrófono ya no está disponible. Elige otro abajo y vuelve a intentarlo.",
     "blocked.unsupported":
@@ -960,7 +972,7 @@ const es = {
       "Un ordenador con micrófono y un navegador actualizado, como Chrome, Edge, Firefox o Safari. Funciona en portátiles, Chromebooks y pizarras digitales. Está pensado para un proyector o una pantalla grande, pero también funciona en una tableta o un móvil.",
     "guide.faq.languages.q": "¿En qué idiomas está?",
     "guide.faq.languages.a":
-      "En inglés, español y francés. Sigue el idioma del navegador, y puedes cambiarlo desde el menú de la parte superior de la pantalla.",
+      "En alemán, inglés, español y francés. Empieza en alemán, y puedes cambiarlo con el botón de idioma de la parte inferior izquierda de la pantalla.",
     "guide.faq.meter.q": "¿En qué se diferencia de un medidor de ruido?",
     "guide.faq.meter.a":
       "Un medidor de ruido le muestra a la clase lo fuerte que está hablando, y eso puede convertir el hacer ruido en un juego. FlüsterWelt solo muestra una escena tranquila que se va llenando de animales, así que lo que la clase ve es la recompensa por trabajar en silencio, y no hay ninguna puntuación que batir.",
@@ -1470,6 +1482,12 @@ const fr = {
     "blocked.title": "Les animaux ont besoin d’entendre la classe",
     "blocked.denied":
       "Ce navigateur a bloqué l’accès au micro. Cliquez sur le cadenas ou l’icône de caméra dans la barre d’adresse, autorisez le micro, puis réessayez.",
+    "blocked.unreadable":
+      "Impossible d’ouvrir le micro. Un autre programme l’utilise peut-être, par exemple un appel vidéo. Fermez ce programme ou vérifiez le branchement, puis réessayez.",
+    "error.missing": "Page introuvable",
+    "error.missingHint": "Cette adresse n’existe pas ou plus.",
+    "error.failed": "Un problème est survenu",
+    "error.failedHint": "Rechargez la page ou revenez à FlüsterWelt.",
     "blocked.missing":
       "Ce micro n’est plus disponible. Choisissez-en un autre ci-dessous et réessayez.",
     "blocked.unsupported":
@@ -1560,7 +1578,7 @@ const fr = {
       "D'un ordinateur avec un micro et d'un navigateur à jour comme Chrome, Edge, Firefox ou Safari. Il fonctionne sur les ordinateurs portables, les Chromebooks et les tableaux interactifs. Il est pensé pour un vidéoprojecteur ou un grand écran, mais fonctionne aussi sur tablette ou téléphone.",
     "guide.faq.languages.q": "Quelles langues sont disponibles ?",
     "guide.faq.languages.a":
-      "L'anglais, l'espagnol et le français. Il suit la langue du navigateur, et vous pouvez la changer depuis le menu en haut de l'écran.",
+      "L'allemand, l'anglais, l'espagnol et le français. Il démarre en allemand, et vous pouvez changer de langue avec le bouton en bas à gauche de l'écran.",
     "guide.faq.meter.q": "En quoi est-ce différent d'un sonomètre ?",
     "guide.faq.meter.a":
       "Un sonomètre montre à la classe à quel point elle est bruyante, ce qui peut transformer le bruit en jeu. FlüsterWelt ne montre qu'une scène paisible qui se remplit peu à peu d'animaux : ce que la classe voit, c'est la récompense du travail silencieux, et il n'y a aucun score à battre.",

@@ -228,6 +228,12 @@ export const deUi = {
   "blocked.title": "Die Tiere müssen den Raum hören können",
   "blocked.denied":
     "Der Browser hat den Zugriff auf das Mikrofon blockiert. Klicke in der Adressleiste auf das Schloss- oder Kamerasymbol, erlaube den Mikrofonzugriff und versuche es erneut.",
+  "blocked.unreadable":
+    "Das Mikrofon lässt sich gerade nicht öffnen. Vielleicht verwendet es ein anderes Programm, zum Beispiel eine Videokonferenz. Schließe dieses Programm oder prüfe den Anschluss und versuche es erneut.",
+  "error.missing": "Seite nicht gefunden",
+  "error.missingHint": "Diese Adresse gibt es nicht oder nicht mehr.",
+  "error.failed": "Etwas ist schiefgelaufen",
+  "error.failedHint": "Lade die Seite neu oder kehre zu FlüsterWelt zurück.",
   "blocked.missing":
     "Dieses Mikrofon ist nicht mehr verfügbar. Wähle unten ein anderes Mikrofon aus und versuche es erneut.",
   "blocked.unsupported":
@@ -317,7 +323,7 @@ export const deUi = {
     "Einen Computer mit Mikrofon und einen aktuellen Browser wie Chrome, Edge, Firefox oder Safari. Laptops, Chromebooks und interaktive Whiteboards funktionieren ebenso. FlüsterWelt ist für Beamer und große Bildschirme ausgelegt, läuft aber auch auf Tablets und Smartphones.",
   "guide.faq.languages.q": "Welche Sprachen gibt es?",
   "guide.faq.languages.a":
-    "Deutsch, Englisch, Spanisch und Französisch. Du kannst die Sprache jederzeit über das Menü oben ändern.",
+    "Deutsch, Englisch, Spanisch und Französisch. Du kannst die Sprache jederzeit über die Sprachschaltfläche unten links ändern.",
   "guide.faq.meter.q": "Was ist anders als bei einer Lautstärkeampel?",
   "guide.faq.meter.a":
     "Eine klassische Lautstärkeampel zeigt, wie laut die Klasse ist – das kann unbeabsichtigt zum Wettstreit werden. FlüsterWelt zeigt stattdessen eine friedliche Welt, die sich langsam mit Tieren füllt. Die Belohnung für ruhiges Arbeiten ist das gemeinsame Entdecken, nicht eine Punktzahl.",
