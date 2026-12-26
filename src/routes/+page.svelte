@@ -27,6 +27,7 @@
     copyStyles,
     documentPictureInPicture,
   } from "$lib/ui/documentPictureInPicture";
+  import { keepAwake } from "$lib/ui/wakeLock";
   import { mount, onMount, tick, unmount } from "svelte";
   import { settings } from "$lib/settings/settings.svelte";
   import logoUrl from "$lib/brand/logo.svg";
@@ -197,6 +198,12 @@
   // tab is where the teacher can put it right.
   $effect(() => {
     if (floatingWindow && !app.listening) void closeFloatingWindow();
+  });
+
+  // Nobody touches the computer while the class works, so keep the screen on,
+  // from whichever window is showing the Scene.
+  $effect(() => {
+    if (app.listening) return keepAwake(floatingWindow ?? window);
   });
 
   async function toggleFullScreen() {
