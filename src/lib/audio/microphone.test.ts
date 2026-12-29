@@ -122,6 +122,32 @@ describe("losing the microphone", () => {
 });
 
 describe("starting the microphone", () => {
+  it("asks only once when Start is pressed again while connecting", async () => {
+    let asked = 0;
+    const grant = getUserMedia;
+    getUserMedia = () => {
+      asked += 1;
+      return grant();
+    };
+    const microphone = new Microphone();
+    const results = await Promise.all([
+      microphone.start(""),
+      microphone.start(""),
+    ]);
+    expect(results).toEqual([true, false]);
+    expect(asked).toBe(1);
+    expect(microphone.status).toBe("on");
+  });
+
+  it("lets a different device take over while connecting", async () => {
+    const microphone = new Microphone();
+    const results = await Promise.all([
+      microphone.start(""),
+      microphone.start("other"),
+    ]);
+    expect(results).toEqual([false, true]);
+  });
+
   it("stays off when stopped while the devices are being listed", async () => {
     const microphone = new Microphone();
     enumerateDevices = () => {

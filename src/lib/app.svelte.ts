@@ -7,9 +7,13 @@
 
 import { CHIME_MS, playChime } from "$lib/audio/chime";
 import { Microphone, SMOOTHING_MS } from "$lib/audio/microphone.svelte";
-import { classes } from "$lib/classes/classes.svelte";
+import {
+  classes,
+  STORAGE_KEY as CLASSES_KEY,
+} from "$lib/classes/classes.svelte";
 import { cancelFrame, requestFrame } from "$lib/frames";
 import { notes } from "$lib/notes/notes.svelte";
+import { meterStatus } from "$lib/noise/meterStatus";
 import { RoomMonitor } from "$lib/noise/roomMonitor.svelte";
 import { isAvailable, SCENES } from "$lib/scenes";
 import { DEFAULT_SCENE, type SceneId } from "$lib/scenes/types";
@@ -108,6 +112,16 @@ export class App {
     this.#enterClass();
   }
 
+  /**
+   * Another tab added, renamed or deleted a Class. If it deleted the one on
+   * screen here, delete it here too, so the next one takes over properly and
+   * nothing this tab still saves is left behind for it.
+   */
+  #classesChangedElsewhere() {
+    if (classes.currentDeletedElsewhere) this.deleteClass(classes.currentId);
+    else classes.sync();
+  }
+
   #enterClass() {
     sightings.reload();
     notes.reload();
@@ -124,6 +138,16 @@ export class App {
 
   get listening() {
     return this.microphone.status === "on";
+  }
+
+  /** What the Noise Meter says about the room. */
+  get meterStatus() {
+    return meterStatus({
+      listening: this.listening,
+      running: this.session.running,
+      paused: this.paused,
+      tooLoud: this.monitor.state === "too-loud",
+    });
   }
 
   async connect() {
@@ -193,6 +217,10 @@ export class App {
       ),
     );
     const stopTimer = untrack(() => this.timer.run());
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === CLASSES_KEY) this.#classesChangedElsewhere();
+    };
+    window.addEventListener("storage", onStorage);
     this.restored = true;
     this.#lastTick = performance.now();
     const step = () => {
@@ -231,6 +259,7 @@ export class App {
     return () => {
       cancelFrame(this.#frame);
       stopTimer();
+      window.removeEventListener("storage", onStorage);
       stopToday();
       this.microphone.stop();
     };

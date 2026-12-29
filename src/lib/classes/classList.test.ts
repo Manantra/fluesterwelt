@@ -5,6 +5,7 @@ import {
   cleanName,
   firstClassList,
   parseClassList,
+  mergeSaved,
   removeClass,
   renameClass,
   selectClass,
@@ -104,5 +105,25 @@ describe("parseClassList", () => {
     expect(parseClassList(null)).toBeNull();
     expect(parseClassList({ classes: [] })).toBeNull();
     expect(parseClassList({ classes: [{ id: 3 }] })).toBeNull();
+  });
+});
+
+describe("mergeSaved", () => {
+  const saved: ClassList = {
+    classes: [...three.classes, { id: "d", name: "Added in another tab" }],
+    currentId: "c",
+  };
+
+  it("takes the Classes another tab saved, but stays on its own", () => {
+    expect(mergeSaved(three, saved)).toEqual({ ...saved, currentId: "b" });
+  });
+
+  it("follows the saved choice when its own Class was deleted elsewhere", () => {
+    const without = { ...saved, classes: saved.classes.toSpliced(1, 1) };
+    expect(mergeSaved(three, without)).toEqual(without);
+  });
+
+  it("keeps its own when nothing usable was saved", () => {
+    expect(mergeSaved(three, null)).toBe(three);
   });
 });

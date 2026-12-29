@@ -8,6 +8,7 @@
    * first.
    */
 
+  import { focusTrap } from "$lib/ui/focusTrap";
   import type { App } from "$lib/app.svelte";
   import { MAX_NAME_LENGTH, type ClassInfo } from "$lib/classes/classList";
   import { classes } from "$lib/classes/classes.svelte";
@@ -64,10 +65,12 @@
   onclick={(event) => event.target === event.currentTarget && onclose()}
 >
   <div
-    class="flex max-h-full w-full max-w-md flex-col rounded-xl bg-white shadow-xl"
+    class="flex max-h-full w-full max-w-md flex-col rounded-xl bg-white shadow-xl outline-none"
     role="dialog"
     aria-modal="true"
     aria-label={t("classes.edit")}
+    tabindex="-1"
+    {@attach focusTrap}
   >
     <div class="flex items-start justify-between gap-4 p-4 pb-2 sm:p-6 sm:pb-3">
       <h1 class="text-xl font-semibold text-slate-900">
@@ -219,11 +222,13 @@
         event.target === event.currentTarget && (deleting = null)}
     >
       <div
-        class="w-full max-w-sm rounded-xl bg-white p-6 shadow-xl"
+        class="w-full max-w-sm rounded-xl bg-white p-6 shadow-xl outline-none"
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="delete-class-title"
         aria-describedby="delete-class-body"
+        tabindex="-1"
+        {@attach focusTrap}
       >
         <h2
           id="delete-class-title"

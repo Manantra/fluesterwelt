@@ -194,6 +194,7 @@ const en = {
     "meter.current": "Current volume",
     "meter.paused": "Paused — too loud",
     "meter.arriving": "Animals are arriving",
+    "meter.stopped": "Not started",
     "meter.goal":
       "Animals arrive while the room stays left of the line ({goal}%)",
     "calibration.title": "Calibration",
@@ -828,6 +829,7 @@ const es = {
     "meter.current": "Volumen actual",
     "meter.paused": "En pausa — demasiado ruido",
     "meter.arriving": "Están llegando animales",
+    "meter.stopped": "Sin iniciar",
     "meter.goal":
       "Los animales llegan mientras el aula se mantiene a la izquierda de la línea ({goal}%)",
     "calibration.title": "Calibración",
@@ -1433,6 +1435,7 @@ const fr = {
     "meter.current": "Volume actuel",
     "meter.paused": "En pause — trop de bruit",
     "meter.arriving": "Les animaux arrivent",
+    "meter.stopped": "Pas démarré",
     "meter.goal":
       "Les animaux arrivent tant que la classe reste à gauche de la ligne ({goal} %)",
     "calibration.title": "Étalonnage",
