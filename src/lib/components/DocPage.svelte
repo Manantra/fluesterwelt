@@ -16,7 +16,7 @@
     title,
     lede,
     children,
-  }: { title: string; lede: string; children: Snippet } = $props();
+  }: { title: string; lede: string; children?: Snippet } = $props();
 </script>
 
 <div
@@ -47,7 +47,7 @@
   <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
     <h1 class="mb-2 text-3xl font-semibold tracking-tight">{title}</h1>
     <p class="mb-8 text-slate-600">{lede}</p>
-    {@render children()}
+    {@render children?.()}
   </main>
 
   <footer

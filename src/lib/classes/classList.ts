@@ -82,6 +82,14 @@ export function removeClass(
   };
 }
 
+/**
+ * What another tab saved, seen from this one: its Classes, but still this
+ * tab's own Class on screen, unless that one was deleted there.
+ */
+export function mergeSaved(own: ClassList, saved: ClassList | null): ClassList {
+  return saved ? selectClass(saved, own.currentId) : own;
+}
+
 /** Whatever was saved, or null if it cannot be trusted. */
 export function parseClassList(saved: unknown): ClassList | null {
   if (!saved || typeof saved !== "object") return null;

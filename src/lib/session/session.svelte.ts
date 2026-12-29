@@ -43,6 +43,11 @@ export interface CreatureInstance {
    * arrived, so it comes back plain instead of glistening all over again.
    */
   restored?: boolean;
+  /**
+   * Brought out to try the app rather than earned, so it is never saved and
+   * is gone after a refresh or a Scene switch.
+   */
+  trial?: boolean;
 }
 
 export class Session {
@@ -181,17 +186,17 @@ export class Session {
 
   /**
    * One of every species in the Scene at once, for trying the app out.
-   * Rares already here are skipped so they still appear at most once.
+   * Rares already here are skipped so they still appear at most once. They
+   * are not saved: only Reset could clear them, along with the earned ones.
    */
   summonAll() {
     const present = this.creatures.map((creature) => creature.def.slug);
     const defs = this.#available().filter(
       (def) => def.tier !== "rare" || !present.includes(def.slug),
     );
-    const added = defs.map((def) => this.#place(def));
+    const added = defs.map((def) => ({ ...this.#place(def), trial: true }));
     this.creatures = [...this.creatures, ...added];
     this.newestId = null;
-    this.#save();
   }
 
   #scareSome(firstWave: boolean) {
@@ -211,11 +216,16 @@ export class Session {
     this.#save();
   }
 
-  /** Saves who is staying: a refresh never brings back a Creature that ran. */
+  /**
+   * Saves who was earned and is staying: a refresh never brings back a
+   * Creature that ran, or one only brought out to try the app.
+   */
   #save() {
     saveReef(
       this.#sceneId,
-      this.creatures.filter((creature) => !this.fleeing.includes(creature.id)),
+      this.creatures.filter(
+        ({ id, trial }) => !trial && !this.fleeing.includes(id),
+      ),
     );
   }
 
