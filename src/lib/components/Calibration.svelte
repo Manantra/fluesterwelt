@@ -126,13 +126,13 @@
   <div class="min-w-0">
     <p class="text-sm font-semibold text-slate-900">{t("calibration.title")}</p>
     {#if !ready}
-      <p class="text-xs text-slate-500">{t("calibration.needMic")}</p>
+      <p class="text-xs text-slate-600">{t("calibration.needMic")}</p>
     {:else if calibration}
       <p class="text-xs font-medium text-emerald-700">
         {t("calibration.calibrated")}
       </p>
     {:else}
-      <p class="text-xs text-slate-500">{t("calibration.fit")}</p>
+      <p class="text-xs text-slate-600">{t("calibration.fit")}</p>
     {/if}
   </div>
   <button

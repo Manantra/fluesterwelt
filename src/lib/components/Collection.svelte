@@ -19,6 +19,7 @@
    * the class knows what there is to earn without it being spoiled.
    */
 
+  import { focusTrap } from "$lib/ui/focusTrap";
   import type { App } from "$lib/app.svelte";
   import { isAvailable, SCENES } from "$lib/scenes";
   import {
@@ -113,10 +114,12 @@
   onclick={(event) => event.target === event.currentTarget && onclose()}
 >
   <div
-    class="relative flex max-h-full w-full max-w-3xl flex-col rounded-xl bg-white shadow-xl"
+    class="relative flex max-h-full w-full max-w-3xl flex-col rounded-xl bg-white shadow-xl outline-none"
     role="dialog"
     aria-modal="true"
     aria-label={tIn(sceneId, "collection.title")}
+    tabindex="-1"
+    {@attach focusTrap}
   >
     <!-- On a phone the Scene picker drops to its own row, under the title. The
          close button sits in the corner, clear of both. -->

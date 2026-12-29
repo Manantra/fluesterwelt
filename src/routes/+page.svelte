@@ -323,12 +323,15 @@
               <SceneSelect {app} />
             </div>
             <button
-              class="mt-4 rounded-full bg-slate-900 px-6 py-2.5 font-medium text-white short:mt-3"
+              class="mt-4 rounded-full bg-slate-900 px-6 py-2.5 font-medium text-white disabled:opacity-60 short:mt-3"
+              disabled={app.microphone.status === "starting"}
               onclick={async () => {
                 if (await app.connect()) app.startSession();
               }}
             >
-              {t("start.button")}
+              {app.microphone.status === "starting"
+                ? t("mic.connecting")
+                : t("start.button")}
             </button>
             <p class="mt-3 text-xs text-slate-500 short:mt-2">
               {t("start.micNote")}
@@ -496,7 +499,7 @@
             sceneId={app.scene.id}
             level={app.monitor.level}
             goal={settings.volumeGoal}
-            tooLoud={app.monitor.state === "too-loud"}
+            status={app.meterStatus}
           />
         {:else}
           <PausedPill onresume={() => app.setPaused(false)} />

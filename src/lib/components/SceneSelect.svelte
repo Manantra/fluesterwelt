@@ -68,7 +68,9 @@
     aria-controls="start-scene-menu"
     aria-label="{t('scene.change')}: {t(
       `scene.${app.scene.id}.name` as UiKey,
-    )}{flagged ? ` (${t('scene.newScenes')})` : ''}"
+    )}, {sceneHint(app.scene.id, today.day)}{flagged
+      ? ` (${t('scene.newScenes')})`
+      : ''}"
     onclick={toggle}
   >
     <span

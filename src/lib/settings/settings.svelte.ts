@@ -25,7 +25,9 @@ export const VOLUME_GOAL_PRESETS: Record<
 > = {
   silent: { goal: 15 },
   independent: { goal: 30 },
-  partner: { goal: 50 },
+  // Above where Calibration puts normal talking, or talking normally in
+  // Partner work would itself be Too Loud.
+  partner: { goal: 60 },
 };
 
 export const ARRIVAL_RATE_PRESETS: Record<
@@ -71,23 +73,34 @@ const DEFAULTS: StoredSettings = {
   showCounter: false,
 };
 
+/** Settings as saved, by this version or an earlier one, brought up to date. */
+export function restoreSettings(
+  stored: Partial<StoredSettings>,
+): StoredSettings {
+  // Settings saved before the rate could be typed in only have the preset;
+  // carry its minutes over rather than resetting the teacher to Normal.
+  if (stored.arrivalMinutes === undefined && stored.arrivalRatePreset) {
+    stored.arrivalMinutes =
+      stored.arrivalRatePreset === "custom"
+        ? DEFAULTS.arrivalMinutes
+        : ARRIVAL_RATE_PRESETS[stored.arrivalRatePreset]?.minutes;
+  }
+  // A preset means its goal of today, not the one it had when it was chosen.
+  if (stored.volumeGoalPreset && stored.volumeGoalPreset !== "custom") {
+    stored.volumeGoal =
+      VOLUME_GOAL_PRESETS[stored.volumeGoalPreset]?.goal ?? stored.volumeGoal;
+  }
+  // A Scene this version no longer has falls back to the default.
+  if (stored.scene && !SCENE_IDS.includes(stored.scene)) delete stored.scene;
+  return { ...DEFAULTS, ...stored };
+}
+
 function read(): StoredSettings {
   if (!browser) return { ...DEFAULTS };
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return { ...DEFAULTS };
-    const stored = JSON.parse(raw) as Partial<StoredSettings>;
-    // Settings saved before the rate could be typed in only have the preset;
-    // carry its minutes over rather than resetting the teacher to Normal.
-    if (stored.arrivalMinutes === undefined && stored.arrivalRatePreset) {
-      stored.arrivalMinutes =
-        stored.arrivalRatePreset === "custom"
-          ? DEFAULTS.arrivalMinutes
-          : ARRIVAL_RATE_PRESETS[stored.arrivalRatePreset]?.minutes;
-    }
-    // A Scene this version no longer has falls back to the default.
-    if (stored.scene && !SCENE_IDS.includes(stored.scene)) delete stored.scene;
-    return { ...DEFAULTS, ...stored };
+    return restoreSettings(JSON.parse(raw) as Partial<StoredSettings>);
   } catch {
     return { ...DEFAULTS };
   }

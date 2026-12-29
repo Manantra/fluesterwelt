@@ -1,6 +1,8 @@
 <script lang="ts">
   import { t, tIn } from "$lib/i18n/index.svelte";
   import type { SceneId } from "$lib/scenes/types";
+  import type { MeterStatus } from "$lib/noise/meterStatus";
+  import { METER_WORDS } from "./meterWords";
   import MeterBar from "./MeterBar.svelte";
 
   /**
@@ -18,16 +20,18 @@
     sceneId,
     level,
     goal,
-    tooLoud,
+    status,
     onGoalChange,
   }: {
     /** Whose words to use: animals arriving, or signals coming in. */
     sceneId: SceneId;
     level: number;
     goal: number;
-    tooLoud: boolean;
+    status: MeterStatus;
     onGoalChange: (goal: number) => void;
   } = $props();
+
+  const tooLoud = $derived(status === "too-loud");
 </script>
 
 <div class="space-y-2">
@@ -36,10 +40,12 @@
     <span
       class="rounded-full px-3 py-1 text-sm font-semibold {tooLoud
         ? 'bg-rose-100 text-rose-800'
-        : 'bg-emerald-100 text-emerald-800'}"
+        : status === 'arriving'
+          ? 'bg-emerald-100 text-emerald-800'
+          : 'bg-slate-100 text-slate-700'}"
       aria-live="polite"
     >
-      {tooLoud ? tIn(sceneId, "meter.paused") : tIn(sceneId, "meter.arriving")}
+      {tIn(sceneId, METER_WORDS[status])}
     </span>
   </div>
 

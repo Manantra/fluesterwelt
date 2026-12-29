@@ -22,6 +22,7 @@
   } from "$lib/settings/settings.svelte";
   import Calibration from "./Calibration.svelte";
   import HalloweenPreview from "./HalloweenPreview.svelte";
+  import { focusTrap } from "$lib/ui/focusTrap";
   import LevelMeter from "./LevelMeter.svelte";
 
   let { app, onclose }: { app: App; onclose: () => void } = $props();
@@ -41,14 +42,26 @@
   let previewOpen = $state(false);
 </script>
 
+<!-- Escape closes whatever is on top first: calibrating, then the preview. -->
+<svelte:window
+  onkeydown={(event) => {
+    if (event.key !== "Escape" || app.calibrating || previewOpen) return;
+    onclose();
+  }}
+/>
+
 <div
   class="absolute inset-0 z-50 flex justify-end bg-slate-900/40"
   role="presentation"
   onclick={(event) => event.target === event.currentTarget && onclose()}
 >
-  <aside
-    class="h-full w-full max-w-md overflow-y-auto bg-white p-4 pr-[max(1rem,env(safe-area-inset-right))] pb-[max(1rem,env(safe-area-inset-bottom))] shadow-xl sm:p-6 sm:pr-[max(1.5rem,env(safe-area-inset-right))] sm:pb-[max(1.5rem,env(safe-area-inset-bottom))]"
+  <div
+    class="h-full w-full max-w-md overflow-y-auto bg-white p-4 pr-[max(1rem,env(safe-area-inset-right))] pb-[max(1rem,env(safe-area-inset-bottom))] shadow-xl outline-none sm:p-6 sm:pr-[max(1.5rem,env(safe-area-inset-right))] sm:pb-[max(1.5rem,env(safe-area-inset-bottom))]"
+    role="dialog"
+    aria-modal="true"
     aria-label={t("settings.title")}
+    tabindex="-1"
+    {@attach focusTrap}
   >
     <div class="flex items-start justify-between">
       <h1 class="text-xl font-semibold text-slate-900">
@@ -66,6 +79,7 @@
       </h2>
       <select
         class="w-full rounded-md border border-slate-300 px-3 py-2"
+        aria-label={t("settings.microphone")}
         value={settings.deviceId}
         onchange={(event) => app.selectDevice(event.currentTarget.value)}
       >
@@ -89,7 +103,7 @@
     </section>
 
     <section class="mt-6 space-y-3">
-      <div class="flex items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <h2
           class="text-sm font-semibold tracking-wide text-slate-500 uppercase"
         >
@@ -123,13 +137,13 @@
         sceneId={app.scene.id}
         level={app.monitor.level}
         goal={settings.volumeGoal}
-        tooLoud={app.monitor.state === "too-loud"}
+        status={app.meterStatus}
         onGoalChange={(goal) => settings.setVolumeGoal(goal)}
       />
       <div class="grid grid-cols-3 gap-2">
         {#each goalPresets as [key] (key)}
           <button
-            class="rounded-md border px-2 py-2 text-left text-sm {settings.volumeGoalPreset ===
+            class="min-w-0 rounded-md border px-2 py-2 text-left text-sm break-words hyphens-auto {settings.volumeGoalPreset ===
             key
               ? 'border-slate-900 bg-slate-900 text-white'
               : 'border-slate-300 hover:bg-slate-50'}"
@@ -159,7 +173,7 @@
       <div class="grid grid-cols-2 gap-2">
         {#each LOUD_RESPONSES as key (key)}
           <button
-            class="rounded-md border px-2 py-2 text-left text-sm {settings.loudResponse ===
+            class="min-w-0 rounded-md border px-2 py-2 text-left text-sm break-words hyphens-auto {settings.loudResponse ===
             key
               ? 'border-slate-900 bg-slate-900 text-white'
               : 'border-slate-300 hover:bg-slate-50'}"
@@ -183,7 +197,7 @@
       <div class="grid grid-cols-3 gap-2">
         {#each ratePresets as [key, preset] (key)}
           <button
-            class="rounded-md border px-2 py-2 text-left text-sm {settings.arrivalRatePreset ===
+            class="min-w-0 rounded-md border px-2 py-2 text-left text-sm break-words hyphens-auto {settings.arrivalRatePreset ===
             key
               ? 'border-slate-900 bg-slate-900 text-white'
               : 'border-slate-300 hover:bg-slate-50'}"
@@ -277,7 +291,7 @@
     <p class="mt-6 text-xs text-slate-500">
       {t("settings.savedNote")}
     </p>
-  </aside>
+  </div>
 
   {#if previewOpen}
     <HalloweenPreview onclose={() => (previewOpen = false)} />

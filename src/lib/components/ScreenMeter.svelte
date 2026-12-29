@@ -10,19 +10,25 @@
 
   import { t, tIn } from "$lib/i18n/index.svelte";
   import type { SceneId } from "$lib/scenes/types";
+  import type { MeterStatus } from "$lib/noise/meterStatus";
+  import { METER_WORDS } from "./meterWords";
   import MeterBar from "./MeterBar.svelte";
 
   let {
     sceneId,
     level,
     goal,
-    tooLoud,
+    status,
   }: {
     sceneId: SceneId;
     level: number;
     goal: number;
-    tooLoud: boolean;
+    status: MeterStatus;
   } = $props();
+
+  const tooLoud = $derived(status === "too-loud");
+  /** Paused is not among them: a reminder takes the meter's place then. */
+  const shown = ["arriving", "too-loud", "stopped"] as const;
 </script>
 
 <div
@@ -37,22 +43,26 @@
     <span
       class="flex items-center gap-1.5 truncate font-medium {tooLoud
         ? 'text-rose-800'
-        : 'text-emerald-800'}"
+        : status === 'arriving'
+          ? 'text-emerald-800'
+          : 'text-slate-600'}"
     >
       <span
         class="size-2 shrink-0 rounded-full {tooLoud
           ? 'bg-rose-500'
-          : 'bg-emerald-500'}"
+          : status === 'arriving'
+            ? 'bg-emerald-500'
+            : 'bg-slate-400'}"
         aria-hidden="true"
       ></span>
-      <!-- Both wordings share one spot, so the meter is always as wide as the
-           longer one and never changes size when the room gets loud. -->
+      <!-- The wordings share one spot, so the meter is always as wide as the
+           longest one and never changes size when the room gets loud. -->
       <span class="grid min-w-0">
-        {#each ["meter.arriving", "meter.paused"] as const as key (key)}
+        {#each shown as option (option)}
           <span
             class="col-start-1 row-start-1 truncate"
-            class:invisible={tooLoud !== (key === "meter.paused")}
-            >{tIn(sceneId, key)}</span
+            class:invisible={status !== option}
+            >{tIn(sceneId, METER_WORDS[option])}</span
           >
         {/each}
       </span>

@@ -18,6 +18,7 @@
    * coming.
    */
 
+  import { focusTrap } from "$lib/ui/focusTrap";
   import { SCENES } from "$lib/scenes";
   import { NEWCOMERS } from "$lib/scenes/halloween/calendar";
   import { creatureName, current, t } from "$lib/i18n/index.svelte";
@@ -60,10 +61,12 @@
   onclick={(event) => event.target === event.currentTarget && onclose()}
 >
   <div
-    class="relative flex max-h-full w-full max-w-4xl flex-col rounded-xl bg-white shadow-xl"
+    class="relative flex max-h-full w-full max-w-4xl flex-col rounded-xl bg-white shadow-xl outline-none"
     role="dialog"
     aria-modal="true"
     aria-label={t("preview.title")}
+    tabindex="-1"
+    {@attach focusTrap}
   >
     <div class="p-4 pr-12 pb-3 sm:p-6 sm:pr-14 sm:pb-4">
       <h1 class="text-xl font-semibold text-slate-900">

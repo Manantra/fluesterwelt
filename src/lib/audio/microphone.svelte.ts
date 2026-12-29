@@ -50,6 +50,8 @@ export class Microphone {
    * instead of installing itself over the newer one.
    */
   #generation = 0;
+  /** The device the latest start() asked for. */
+  #requested = "";
 
   /** The 0-100 level the rest of the app reasons about. */
   levelWith(calibration: Calibration | null): number {
@@ -81,6 +83,11 @@ export class Microphone {
   }
 
   async start(deviceId: string): Promise<boolean> {
+    // Start pressed again while connecting: the first press is seeing to it,
+    // and asking the browser twice could show its prompt twice.
+    if (this.status === "starting" && deviceId === this.#requested)
+      return false;
+    this.#requested = deviceId;
     const generation = ++this.#generation;
     this.#teardown();
     this.#teardown = () => {};

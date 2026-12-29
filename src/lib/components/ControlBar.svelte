@@ -47,6 +47,7 @@
   class="safe-edges pointer-events-none absolute inset-x-0 bottom-0 z-40 flex justify-center p-4 transition-opacity duration-300"
   class:opacity-0={!visible}
   aria-hidden={!visible}
+  inert={!visible}
 >
   <div class="relative" class:pointer-events-auto={visible}>
     {#if confirmingReset && app.session.running}

@@ -180,6 +180,7 @@ export const deUi = {
   "meter.current": "Aktuelle Lautstärke",
   "meter.paused": "Pausiert – zu laut",
   "meter.arriving": "Neue Tiere erscheinen",
+  "meter.stopped": "Nicht gestartet",
   "meter.goal":
     "Tiere erscheinen, solange die Lautstärke links von der Linie bleibt ({goal} %).",
   "calibration.title": "Kalibrierung",

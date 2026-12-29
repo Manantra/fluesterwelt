@@ -43,7 +43,7 @@
        prerendered, and a reload should not flash "My class" first. -->
   <button
     type="button"
-    class="flex h-11 w-full max-w-36 items-center gap-2 rounded-full bg-white/95 px-4 text-sm font-medium text-slate-800 shadow-lg transition hover:bg-white sm:max-w-64"
+    class="flex h-11 w-full max-w-36 items-center gap-2 rounded-full bg-white/95 px-3 text-sm font-medium text-slate-800 shadow-lg transition hover:bg-white sm:max-w-64 sm:px-4"
     class:invisible={!app.restored}
     aria-expanded={open}
     aria-controls="class-menu"
@@ -53,7 +53,7 @@
   >
     <svg
       viewBox="0 0 24 24"
-      class="size-5 shrink-0 text-slate-600"
+      class="size-5 shrink-0 text-slate-600 max-sm:hidden"
       fill="none"
       stroke="currentColor"
       stroke-width="2"
