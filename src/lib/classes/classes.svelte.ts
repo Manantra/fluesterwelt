@@ -16,6 +16,7 @@ import { SCENE_IDS } from "$lib/scenes/types";
 import {
   addClass,
   firstClassList,
+  mergeSaved,
   parseClassList,
   removeClass,
   renameClass,
@@ -23,7 +24,8 @@ import {
   type ClassList,
 } from "./classList";
 
-const STORAGE_KEY = "class-noise-level:classes";
+/** Also watched for, to hear of changes made in another tab. */
+export const STORAGE_KEY = "class-noise-level:classes";
 
 function prefix(classId: string) {
   return `class-noise-level:class:${classId}:`;
@@ -89,20 +91,20 @@ class Classes {
   }
 
   select(id: string) {
-    this.#set(selectClass(this.#list, id));
+    this.#set(selectClass(this.#latest(), id));
   }
 
   add(name: string) {
-    this.#set(addClass(this.#list, newId(), name));
+    this.#set(addClass(this.#latest(), newId(), name));
   }
 
   rename(id: string, name: string) {
-    this.#set(renameClass(this.#list, id, name));
+    this.#set(renameClass(this.#latest(), id, name));
   }
 
   /** Deletes the Class and everything it kept. There is no undo. */
   remove(id: string) {
-    this.#set(removeClass(this.#list, id, newId()));
+    this.#set(removeClass(this.#latest(), id, newId()));
     if (!browser) return;
     try {
       const doomed = prefix(id);
@@ -114,6 +116,32 @@ class Classes {
       }
     } catch {
       // Nothing was saved to remove.
+    }
+  }
+
+  /** Another tab deleted the Class on screen in this one. */
+  get currentDeletedElsewhere() {
+    return this.#latest().currentId !== this.currentId;
+  }
+
+  /** Take on what another tab changed, without writing anything back. */
+  sync() {
+    this.#list = this.#latest();
+  }
+
+  /**
+   * The list as last saved by any tab. Every change starts from this, or
+   * saving it would undo what another tab did in the meantime.
+   */
+  #latest(): ClassList {
+    if (!browser) return this.#list;
+    try {
+      return mergeSaved(
+        this.#list,
+        parseClassList(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null")),
+      );
+    } catch {
+      return this.#list;
     }
   }
 

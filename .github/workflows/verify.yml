@@ -18,14 +18,22 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version-file: .node-version
+      - name: Bun einrichten
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      # Genau die Versionen aus bun.lock, damit neue Releases von Prettier & Co.
+      # die Prüfung nicht ohne Codeänderung fehlschlagen lassen.
       - name: Abhängigkeiten installieren
-        run: npm install --no-audit --no-fund
+        run: bun install --frozen-lockfile
       - name: Typen und Svelte prüfen
-        run: npm run check
+        run: bun run check
       - name: Formatierung und Lint prüfen
-        run: npm run lint
+        run: bun run lint
+      - name: Tests ausführen
+        run: bun test
       - name: Produktions-Build erstellen
-        run: npm run build
+        run: bun run build
         env:
           VITE_SITE_URL: https://fluesterwelt.familiemenges.de
       - name: Erstellte Dateien prüfen
@@ -35,3 +43,5 @@ jobs:
           test -s build/favicon.svg
           test -s build/privacy.html
           test -s build/impressum.html
+          test -s build/404.html
+          test -s build/_redirects

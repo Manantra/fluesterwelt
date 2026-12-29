@@ -17,6 +17,8 @@ export type MicrophoneStatus =
   | "on"
   /** Permission refused. */
   | "denied"
+  /** Allowed, but it will not open: in use elsewhere, or a system fault. */
+  | "unreadable"
   /** The chosen device has gone away, or there is no input at all. */
   | "missing"
   /** No getUserMedia or no AudioContext in this browser. */
@@ -48,6 +50,8 @@ export class Microphone {
    * instead of installing itself over the newer one.
    */
   #generation = 0;
+  /** The device the latest start() asked for. */
+  #requested = "";
 
   /** The 0-100 level the rest of the app reasons about. */
   levelWith(calibration: Calibration | null): number {
@@ -69,7 +73,21 @@ export class Microphone {
     this.status = "off";
   }
 
+  /** Unplugged, or permission withdrawn: never read the silence as Quiet. */
+  #lost(generation: number) {
+    if (generation !== this.#generation) return;
+    this.stop();
+    this.status = "missing";
+    // So the picker no longer offers the one that has gone.
+    void this.refreshDevices().catch(() => {});
+  }
+
   async start(deviceId: string): Promise<boolean> {
+    // Start pressed again while connecting: the first press is seeing to it,
+    // and asking the browser twice could show its prompt twice.
+    if (this.status === "starting" && deviceId === this.#requested)
+      return false;
+    this.#requested = deviceId;
     const generation = ++this.#generation;
     this.#teardown();
     this.#teardown = () => {};
@@ -87,9 +105,8 @@ export class Microphone {
       return false;
     }
 
-    let stream: MediaStream | undefined;
     try {
-      stream = await navigator.mediaDevices.getUserMedia({
+      const stream = await navigator.mediaDevices.getUserMedia({
         audio: deviceId ? { deviceId: { exact: deviceId } } : true,
       });
 
@@ -101,7 +118,22 @@ export class Microphone {
         return false;
       }
 
+      let frame = 0;
+      this.#teardown = () => {
+        cancelFrame(frame);
+        for (const track of stream.getTracks()) track.stop();
+      };
+      for (const track of stream.getAudioTracks())
+        track.addEventListener("ended", () => this.#lost(generation), {
+          once: true,
+        });
+
       const context = new AudioContextClass();
+      const stopStream = this.#teardown;
+      this.#teardown = () => {
+        stopStream();
+        void context.close();
+      };
       const analyser = context.createAnalyser();
       analyser.fftSize = 1024;
       context.createMediaStreamSource(stream).connect(analyser);
@@ -111,10 +143,11 @@ export class Microphone {
       // Device labels are blank until permission is granted, so this second
       // pass is what turns "Microphone 2" into the real device name.
       await this.refreshDevices();
+      // Stopped, superseded or unplugged meanwhile: already torn down.
+      if (generation !== this.#generation) return false;
       this.status = "on";
 
       const samples = new Uint8Array(analyser.fftSize);
-      let frame = 0;
       let smoothed = 0;
       let lastTick = performance.now();
       let lastPublished = 0;
@@ -148,25 +181,21 @@ export class Microphone {
         frame = requestFrame(measure);
       };
       measure();
-
-      const activeStream = stream;
-      this.#teardown = () => {
-        cancelFrame(frame);
-        for (const track of activeStream.getTracks()) track.stop();
-        void context.close();
-      };
       return true;
     } catch (error) {
       // An AudioContext failure after the stream was granted would otherwise
       // leave the browser's recording indicator lit with nothing to turn it
       // off.
-      if (stream) for (const track of stream.getTracks()) track.stop();
       if (generation !== this.#generation) return false;
+      this.#teardown();
+      this.#teardown = () => {};
       const name = (error as DOMException)?.name;
       this.status =
         name === "NotFoundError" || name === "OverconstrainedError"
           ? "missing"
-          : "denied";
+          : name === "NotReadableError"
+            ? "unreadable"
+            : "denied";
       return false;
     }
   }

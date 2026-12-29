@@ -30,13 +30,10 @@
   import { replaceState } from "$app/navigation";
   import { resolve } from "$app/paths";
   import { page } from "$app/state";
-  import { onMount, tick } from "svelte";
+  import { focusTrap } from "$lib/ui/focusTrap";
+  import { onMount } from "svelte";
 
   let { open = $bindable(false) }: { open?: boolean } = $props();
-
-  let panel: HTMLElement;
-  /** Where focus was before opening, to hand it back on close. */
-  let returnFocus: HTMLElement | null = null;
 
   const heading = "mb-2 text-lg font-semibold text-slate-900";
   const body = "leading-relaxed text-slate-700";
@@ -49,14 +46,6 @@
 
   onMount(syncWithHash);
 
-  $effect(() => {
-    if (!open) return;
-    returnFocus = document.activeElement as HTMLElement | null;
-    // Without preventScroll the browser scrolls the Scene sideways to reveal
-    // a drawer that is still sliding in from past the right edge.
-    void tick().then(() => panel.focus({ preventScroll: true }));
-  });
-
   function close() {
     open = false;
     if (location.hash === INFO_HASH) {
@@ -64,8 +53,6 @@
       // entry and without SvelteKit treating it as a navigation.
       replaceState(resolve("/"), page.state);
     }
-    returnFocus?.focus();
-    returnFocus = null;
   }
 </script>
 
@@ -90,7 +77,7 @@
 >
   <div
     id="how-it-works-panel"
-    bind:this={panel}
+    {@attach open && focusTrap}
     tabindex="-1"
     role="dialog"
     aria-modal="true"

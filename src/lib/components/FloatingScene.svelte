@@ -80,7 +80,7 @@
           sceneId={app.scene.id}
           level={app.monitor.level}
           goal={settings.volumeGoal}
-          tooLoud={app.monitor.state === "too-loud"}
+          status={app.meterStatus}
         />
       {:else}
         <PausedPill onresume={() => app.setPaused(false)} />
