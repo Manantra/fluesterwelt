@@ -118,6 +118,20 @@ export const deUi = {
   "classes.edit": "Klassen verwalten",
   "classes.hint":
     "Jede Klasse sammelt ihre eigenen Tiere und hat ein eigenes Sammelalbum.",
+  "backup.title": "Sichern und übertragen",
+  "backup.hint":
+    "Speichert alle Klassen mit Tieren, Sammelalbum und Notizen als Datei. Damit kannst du sie auf einem anderen Gerät laden. Die Datei enthält die Klassennamen und Notizen: Bewahre sie sicher auf.",
+  "backup.save": "Sicherung speichern",
+  "backup.load": "Sicherung laden",
+  "backup.saved":
+    "Die Sicherung wurde an den Browser zum Herunterladen übergeben.",
+  "backup.added": "Hinzugefügte Klassen: {count}.",
+  "backup.same": "Bereits vorhanden: {count}.",
+  "backup.copy": "{name} (Sicherung)",
+  "backup.invalid":
+    "Das ist keine gültige FlüsterWelt-Sicherung. Es wurde nichts geändert.",
+  "backup.failed":
+    "Die Sicherung konnte nicht geladen werden. Möglicherweise ist der Speicher des Browsers voll. Es wurde nichts geändert.",
   "classes.storage":
     "Deine Klassen werden nur in diesem Browser auf diesem Gerät gespeichert. Auf anderen Geräten oder in anderen Browsern sind sie nicht verfügbar. Wenn du die Browserdaten löschst, gehen sie verloren.",
   "classes.current": "Gerade angezeigt",

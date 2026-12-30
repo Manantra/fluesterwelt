@@ -132,6 +132,19 @@ const en = {
     "classes.unnamed": "My class",
     "classes.edit": "Edit classes",
     "classes.hint": "Each class keeps its own animals and its own collection.",
+    "backup.title": "Back up and transfer",
+    "backup.hint":
+      "Saves every class with its animals, collection and notes as a file, which you can load on another device. The file contains class names and notes, so keep it somewhere safe.",
+    "backup.save": "Save backup",
+    "backup.load": "Load backup",
+    "backup.saved": "The backup was handed to your browser to download.",
+    "backup.added": "Classes added: {count}.",
+    "backup.same": "Already here: {count}.",
+    "backup.copy": "{name} (backup)",
+    "backup.invalid":
+      "This is not a valid FlüsterWelt backup. Nothing was changed.",
+    "backup.failed":
+      "The backup could not be loaded. The browser's storage may be full. Nothing was changed.",
     "classes.storage":
       "Your classes are saved in this browser, on this computer only. They will not show up on another computer or browser, and clearing your browser data deletes them.",
     "classes.current": "On screen",
@@ -767,6 +780,19 @@ const es = {
     "classes.edit": "Editar clases",
     "classes.hint":
       "Cada clase guarda sus propios animales y su propia colección.",
+    "backup.title": "Guardar y transferir",
+    "backup.hint":
+      "Guarda todas las clases con sus animales, su colección y sus notas en un archivo que puedes cargar en otro dispositivo. El archivo contiene los nombres de las clases y las notas: guárdalo en un lugar seguro.",
+    "backup.save": "Guardar copia",
+    "backup.load": "Cargar copia",
+    "backup.saved": "La copia se ha enviado al navegador para descargarla.",
+    "backup.added": "Clases añadidas: {count}.",
+    "backup.same": "Ya estaban aquí: {count}.",
+    "backup.copy": "{name} (copia)",
+    "backup.invalid":
+      "No es una copia de FlüsterWelt válida. No se ha cambiado nada.",
+    "backup.failed":
+      "No se pudo cargar la copia. Puede que el almacenamiento del navegador esté lleno. No se ha cambiado nada.",
     "classes.storage":
       "Tus clases se guardan en este navegador, solo en esta computadora. No aparecerán en otra computadora ni en otro navegador, y al borrar los datos del navegador se eliminan.",
     "classes.current": "En pantalla",
@@ -1373,6 +1399,20 @@ const fr = {
     "classes.edit": "Modifier les classes",
     "classes.hint":
       "Chaque classe garde ses propres animaux et sa propre collection.",
+    "backup.title": "Sauvegarder et transférer",
+    "backup.hint":
+      "Enregistre toutes les classes avec leurs animaux, leur collection et leurs notes dans un fichier que vous pouvez charger sur un autre appareil. Le fichier contient les noms des classes et les notes : conservez-le en lieu sûr.",
+    "backup.save": "Enregistrer une sauvegarde",
+    "backup.load": "Charger une sauvegarde",
+    "backup.saved":
+      "La sauvegarde a été transmise au navigateur pour téléchargement.",
+    "backup.added": "Classes ajoutées : {count}.",
+    "backup.same": "Déjà présentes : {count}.",
+    "backup.copy": "{name} (sauvegarde)",
+    "backup.invalid":
+      "Ce n’est pas une sauvegarde FlüsterWelt valide. Rien n’a été modifié.",
+    "backup.failed":
+      "La sauvegarde n’a pas pu être chargée. Le stockage du navigateur est peut-être plein. Rien n’a été modifié.",
     "classes.storage":
       "Vos classes sont enregistrées dans ce navigateur, sur cet ordinateur uniquement. Elles n’apparaîtront pas sur un autre ordinateur ou navigateur, et effacer les données du navigateur les supprime.",
     "classes.current": "À l’écran",
