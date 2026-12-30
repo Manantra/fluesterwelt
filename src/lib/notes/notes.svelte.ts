@@ -46,6 +46,11 @@ export type NoteBox = Pick<Note, "x" | "y" | "width" | "height">;
 /** Whether pressing on a chosen Note types in it or draws on it. */
 export type NoteMode = "type" | "draw";
 
+/** Nothing on it for the class to read. */
+export function isBlank(note: Pick<Note, "text" | "strokes">): boolean {
+  return note.text.trim() === "" && note.strokes.length === 0;
+}
+
 /** Small enough to tuck in a corner, big enough to still read. */
 export const MIN_WIDTH = 0.12;
 export const MIN_HEIGHT = 0.1;
