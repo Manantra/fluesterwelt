@@ -157,9 +157,10 @@ Calibration is optional; without it the app uses a sensible default.
 ## Floating
 
 The Scene shown in a small window of its own that stays on top of the
-teacher's other tabs and windows, say over their slides. Only the Scene, the
-Noise Meter and the arrival counter go with it, and a button to pause; the
-Timer, Notes and every other control wait in the tab. Floating changes
+teacher's other tabs and windows, say over their slides. The Scene goes
+with it, and what the class reads over it: the Noise Meter, the arrival
+counter, Notes and a Timer that has been started. Only a button to pause comes
+along; Notes and the Timer are edited, and everything else waits, in the tab. Floating changes
 nothing about the Session: the room is listened to and Creatures arrive and
 Run Away just as before.
 

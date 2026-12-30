@@ -25,7 +25,7 @@ export const deUi = {
   "float.failed": "Das schwebende Fenster konnte nicht geöffnet werden.",
   "floating.title": "FlüsterWelt ist in einem eigenen Fenster",
   "floating.instructions":
-    "Die Szene wird in einem eigenen Fenster über deinen anderen Tabs angezeigt und misst weiterhin die Lautstärke im Raum. Lass diesen Tab geöffnet. Über die Schaltfläche im Fenster kannst du hierher zurückkehren.",
+    "Die Szene wird in einem eigenen Fenster über deinen anderen Tabs angezeigt und misst weiterhin die Lautstärke im Raum. Notizen und ein gestarteter Timer sind dort zu sehen, bearbeiten kannst du sie hier. Lass diesen Tab geöffnet. Über die Schaltfläche im Fenster kannst du hierher zurückkehren.",
   "floating.return": "FlüsterWelt hierher zurückholen",
   "start.shy": "Pssst … diese Tiere sind schüchtern!",
   "start.explain":
