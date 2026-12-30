@@ -7,6 +7,10 @@
  * The choice is remembered on this computer, like the rest of the settings.
  */
 
+import { worldFactsDe } from "./facts/de";
+import { worldFactsEn } from "./facts/en";
+import { worldFactsEs } from "./facts/es";
+import { worldFactsFr } from "./facts/fr";
 import { browser } from "$app/environment";
 import type { SceneId } from "$lib/scenes/types";
 import { deUi } from "./de-ui";
@@ -241,6 +245,7 @@ const en = {
     "calibration.startAgain": "Start again",
     "calibration.hears": "What the microphone hears",
     "collection.title": "Animals",
+    "collection.factHint": "Press an animal to find out more.",
     "collection.spotted": "{class}: {seen} of {total} spotted",
     "collection.notSeen": "Not seen yet",
     "collection.seen": "Seen {count}×",
@@ -495,8 +500,9 @@ const en = {
     "great-boo": "The Great Boo",
     "jack-o-lantern": "Jack O. Lantern",
   },
-  // One line about each prehistoric Creature, shown in the collection.
+  // One line about each Creature, shown in the collection.
   facts: {
+    ...worldFactsEn,
     didelphodon:
       "A marsupial relative with the strongest bite, for its size, of any mammal known.",
     palaeosaniwa:
@@ -632,6 +638,7 @@ const enScenes = {
     "meter.goal":
       "New sightings come in while the room stays left of the line ({goal}%)",
     "collection.title": "Sightings",
+    "collection.factHint": "Press a sighting to find out more.",
     "collection.spotted": "{class}: {seen} of {total} observed",
     "collection.notSeen": "Not observed yet",
     "collection.seen": "Observed {count}×",
@@ -890,6 +897,7 @@ const es = {
     "calibration.startAgain": "Empezar de nuevo",
     "calibration.hears": "Lo que oye el micrófono",
     "collection.title": "Animales",
+    "collection.factHint": "Toca un animal para saber más.",
     "collection.spotted": "{class}: {seen} de {total} vistos",
     "collection.notSeen": "Aún no visto",
     "collection.seen": "Visto {count}×",
@@ -1028,6 +1036,7 @@ const es = {
       "meter.goal":
         "Llegan nuevos avistamientos mientras el aula se mantiene a la izquierda de la línea ({goal}%)",
       "collection.title": "Avistamientos",
+      "collection.factHint": "Toca un avistamiento para saber más.",
       "collection.spotted": "{class}: {seen} de {total} observados",
       "collection.notSeen": "Aún no observado",
       "collection.seen": "Observado {count}×",
@@ -1178,6 +1187,7 @@ const es = {
     "jack-o-lantern": "Jack O. Lantern",
   },
   facts: {
+    ...worldFactsEs,
     didelphodon:
       "Un pariente de los marsupiales con la mordida más fuerte, para su tamaño, de todos los mamíferos conocidos.",
     palaeosaniwa: "Un gran lagarto cazador, pariente de los varanos actuales.",
@@ -1510,6 +1520,7 @@ const fr = {
     "calibration.startAgain": "Recommencer",
     "calibration.hears": "Ce que le micro entend",
     "collection.title": "Animaux",
+    "collection.factHint": "Touchez un animal pour en savoir plus.",
     "collection.spotted": "{class} : {seen} sur {total} aperçus",
     "collection.notSeen": "Pas encore vu",
     "collection.seen": "Vu {count}×",
@@ -1650,6 +1661,7 @@ const fr = {
       "meter.goal":
         "De nouvelles observations arrivent tant que la classe reste à gauche de la ligne ({goal} %)",
       "collection.title": "Observations",
+      "collection.factHint": "Touchez une observation pour en savoir plus.",
       "collection.spotted": "{class} : {seen} sur {total} observés",
       "collection.notSeen": "Pas encore observé",
       "collection.seen": "Observé {count}×",
@@ -1800,6 +1812,7 @@ const fr = {
     "jack-o-lantern": "Jack O. Lantern",
   },
   facts: {
+    ...worldFactsFr,
     didelphodon:
       "Un cousin des marsupiaux doté de la morsure la plus puissante, pour sa taille, de tous les mammifères connus.",
     palaeosaniwa: "Un grand lézard chasseur, parent des varans actuels.",
@@ -1908,7 +1921,7 @@ const de = {
   ui: deUi,
   scenes: deScenes,
   creatures: deCreatures,
-  facts: deFacts,
+  facts: { ...worldFactsDe, ...deFacts },
 } satisfies Language;
 
 const languages: Record<LanguageCode, Language> = {

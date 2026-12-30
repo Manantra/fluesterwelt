@@ -228,6 +228,7 @@ export const deUi = {
   "calibration.startAgain": "Neu beginnen",
   "calibration.hears": "Das erfasst das Mikrofon",
   "collection.title": "Tiere",
+  "collection.factHint": "Tippe ein Tier an, um mehr zu erfahren.",
   "collection.spotted": "{class}: {seen} von {total} entdeckt",
   "collection.notSeen": "Noch nicht entdeckt",
   "collection.seen": "{count}× entdeckt",
