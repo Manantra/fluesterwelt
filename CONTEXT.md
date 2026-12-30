@@ -103,6 +103,14 @@ empties only the Class on screen.
 Switching Class ends the Session until the teacher presses start again.
 Deleting a Class removes everything it kept. There is always at least one.
 
+## Backup
+
+A file holding every Class and what it kept: its Creatures, Collection and
+Notes. The teacher saves one to be safe, or to take the Classes to another
+computer. Loading one only ever adds Classes: one that has changed since is
+added beside it as a copy. Settings belong to the room, and the Timer to the
+moment, so neither is in it.
+
 ## Quiet
 
 The state of the room being at or below the Volume Goal. While the room is

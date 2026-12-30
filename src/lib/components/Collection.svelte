@@ -48,6 +48,14 @@
   let sceneId = $state<SceneId>(app.scene.id);
   const scene = $derived(SCENES[sceneId]);
 
+  /** Whose fact is being read, chosen by pressing its card. */
+  let readingSlug = $state<string | null>(null);
+  const reading = $derived.by(() => {
+    if (readingSlug === null || locked.has(readingSlug)) return null;
+    const fact = creatureFact(readingSlug);
+    return fact ? { slug: readingSlug, fact } : null;
+  });
+
   const TIERS: RarityTier[] = ["common", "uncommon", "rare"];
 
   const totalWeight = Object.values(TIER_WEIGHTS).reduce((a, b) => a + b, 0);
@@ -153,8 +161,10 @@
               ? 'border-slate-900 bg-slate-900 text-white'
               : 'border-slate-300 text-slate-700 hover:bg-slate-100'}"
             aria-pressed={sceneId === option.id}
-            onclick={() => (sceneId = option.id)}
-            >{t(`scene.${option.id}.name`)}</button
+            onclick={() => {
+              sceneId = option.id;
+              readingSlug = null;
+            }}>{t(`scene.${option.id}.name`)}</button
           >
         {/each}
       </div>
@@ -232,44 +242,53 @@
                     >
                   </li>
                 {:else}
-                  <!-- A Creature with a fact to tell shows it on hover. -->
-                  <li
-                    title={creatureFact(def.slug)}
-                    class="flex min-w-0 flex-col items-center rounded-lg border p-2 text-center {tier ===
-                    'rare'
-                      ? 'border-amber-300 bg-amber-50'
-                      : 'border-slate-200'}"
-                  >
-                    <div
-                      class="flex h-12 w-full items-center justify-center"
-                      class:unseen={count === 0}
+                  {@const chosen = reading?.slug === def.slug}
+                  <!-- Shows its fact when pressed, and on hover. -->
+                  <li class="flex min-w-0">
+                    <button
+                      type="button"
+                      title={creatureFact(def.slug)}
+                      aria-pressed={chosen}
+                      onclick={() => (readingSlug = chosen ? null : def.slug)}
+                      class={[
+                        "flex w-full min-w-0 flex-col items-center rounded-lg border p-2 text-center hover:border-slate-500",
+                        tier === "rare"
+                          ? "border-amber-300 bg-amber-50"
+                          : "border-slate-200",
+                        chosen && "ring-2 ring-slate-900",
+                      ]}
                     >
-                      <img
-                        src={artUrl(
-                          `${sceneId}/${def.slug}`,
-                          scene.creatureArt[def.slug],
-                        )}
-                        alt=""
-                        draggable="false"
-                        class="size-full object-contain"
-                      />
-                    </div>
-                    <!-- Long names break at their soft hyphens (see i18n) to fit the card. -->
-                    <span
-                      class="mt-1 max-w-full text-sm font-medium break-words hyphens-auto text-slate-800"
-                      >{creatureName(def.slug)}</span
-                    >
-                    <span class="text-xs text-slate-500">
-                      {count === 0
-                        ? tIn(sceneId, "collection.notSeen")
-                        : tIn(sceneId, "collection.seen", { count })}
-                    </span>
-                    {#if def.slug === newToday}
-                      <span
-                        class="mt-1 rounded-full bg-orange-100 px-2 py-px text-[0.7rem] font-semibold text-orange-800"
-                        >{t("collection.newToday")}</span
+                      <div
+                        class="flex h-12 w-full items-center justify-center"
+                        class:unseen={count === 0}
                       >
-                    {/if}
+                        <img
+                          src={artUrl(
+                            `${sceneId}/${def.slug}`,
+                            scene.creatureArt[def.slug],
+                          )}
+                          alt=""
+                          draggable="false"
+                          class="size-full object-contain"
+                        />
+                      </div>
+                      <!-- Long names break at their soft hyphens (see i18n) to fit the card. -->
+                      <span
+                        class="mt-1 max-w-full text-sm font-medium break-words hyphens-auto text-slate-800"
+                        >{creatureName(def.slug)}</span
+                      >
+                      <span class="text-xs text-slate-500">
+                        {count === 0
+                          ? tIn(sceneId, "collection.notSeen")
+                          : tIn(sceneId, "collection.seen", { count })}
+                      </span>
+                      {#if def.slug === newToday}
+                        <span
+                          class="mt-1 rounded-full bg-orange-100 px-2 py-px text-[0.7rem] font-semibold text-orange-800"
+                          >{t("collection.newToday")}</span
+                        >
+                      {/if}
+                    </button>
                   </li>
                 {/if}
               {/each}
@@ -277,6 +296,37 @@
           </section>
         {/if}
       {/each}
+    </div>
+
+    <!-- Large enough to read out from the board. Always there, so a screen
+         reader hears it change. -->
+    <div aria-live="polite">
+      {#if reading}
+        <div
+          class="flex items-center gap-4 rounded-b-xl border-t border-slate-200 bg-slate-50 px-4 py-3 sm:px-6 sm:py-4"
+        >
+          <img
+            src={artUrl(
+              `${sceneId}/${reading.slug}`,
+              scene.creatureArt[reading.slug],
+            )}
+            alt=""
+            draggable="false"
+            class="h-14 w-16 shrink-0 object-contain"
+            class:unseen={sightings.count(sceneId, reading.slug) === 0}
+          />
+          <p class="text-base text-slate-800 sm:text-lg">
+            <b class="block text-slate-900">{creatureName(reading.slug)}</b>
+            {reading.fact}
+          </p>
+        </div>
+      {:else}
+        <p
+          class="border-t border-slate-200 px-4 py-2 text-center text-sm text-slate-600"
+        >
+          {tIn(sceneId, "collection.factHint")}
+        </p>
+      {/if}
     </div>
   </div>
 </div>

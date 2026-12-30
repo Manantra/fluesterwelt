@@ -8,6 +8,7 @@
    * first.
    */
 
+  import ClassBackup from "./ClassBackup.svelte";
   import { focusTrap } from "$lib/ui/focusTrap";
   import type { App } from "$lib/app.svelte";
   import { MAX_NAME_LENGTH, type ClassInfo } from "$lib/classes/classList";
@@ -209,6 +210,8 @@
         </svg>
         {t("classes.storage")}
       </p>
+
+      <ClassBackup />
     </div>
   </div>
 

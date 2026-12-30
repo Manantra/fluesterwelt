@@ -52,25 +52,16 @@ export function loadReef(
 }
 
 export function saveReef(sceneId: string, creatures: CreatureInstance[]) {
-  if (!browser) return;
-  try {
-    if (creatures.length === 0) {
-      localStorage.removeItem(storageKey(sceneId));
-      return;
-    }
-    const saved: SavedCreature[] = creatures.map(
-      ({ id, def, depth, spawnX, spawnY }) => ({
-        id,
-        slug: def.slug,
-        depth,
-        spawnX,
-        spawnY,
-      }),
-    );
-    localStorage.setItem(storageKey(sceneId), JSON.stringify(saved));
-  } catch {
-    // Browsing privately: the reef still fills, it just forgets on refresh.
-  }
+  const saved: SavedCreature[] = creatures.map(
+    ({ id, def, depth, spawnX, spawnY }) => ({
+      id,
+      slug: def.slug,
+      depth,
+      spawnX,
+      spawnY,
+    }),
+  );
+  classes.keep(sceneId, saved.length === 0 ? null : saved);
 }
 
 /**
@@ -89,12 +80,5 @@ export function loadArrived(): number {
 }
 
 export function saveArrived(arrived: number) {
-  if (!browser) return;
-  try {
-    const key = storageKey("arrived");
-    if (arrived === 0) localStorage.removeItem(key);
-    else localStorage.setItem(key, String(arrived));
-  } catch {
-    // Browsing privately: the count still climbs, it just forgets on refresh.
-  }
+  classes.keep("arrived", arrived === 0 ? null : arrived);
 }

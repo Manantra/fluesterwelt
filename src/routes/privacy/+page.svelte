@@ -187,6 +187,12 @@
         die Website-Daten im Browser löschst.
       </p>
       <p>
+        Unter „Klassen verwalten“ kannst du deine Klassen als Datei sichern.
+        Diese Datei enthält Klassenbezeichnungen, entdeckte Tiere und Notizen.
+        Sie wird in deinem Browser erstellt und auf deinem Gerät gespeichert,
+        nicht an FlüsterWelt übertragen.
+      </p>
+      <p>
         <strong>Hinweis für Schulen:</strong>
         Bitte verwende in Klassenbezeichnungen und Notizen möglichst keine personenbezogenen
         Daten von Schülerinnen und Schülern, insbesondere nicht auf gemeinsam genutzten

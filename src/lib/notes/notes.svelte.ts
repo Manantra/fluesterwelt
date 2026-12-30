@@ -15,41 +15,9 @@
 
 import { browser } from "$app/environment";
 import { classes } from "$lib/classes/classes.svelte";
+import { INKS, isNote, type Note, type NoteBox } from "./note";
 
-/** The pens on offer. `dark` is each Scene's own ink. */
-export const INKS = ["dark", "red", "blue", "green"] as const;
-export type Ink = (typeof INKS)[number];
-
-export interface Stroke {
-  ink: Ink;
-  /** Flat x, y pairs, each a fraction of the Note's width or height. */
-  points: number[];
-}
-
-export interface Note {
-  id: number;
-  /** The top-left corner, as fractions of the screen. */
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  text: string;
-  /** The ink the text is written in, and the next stroke drawn. */
-  ink: Ink;
-  strokes: Stroke[];
-  /** Whether it was being typed in or drawn on when last chosen. */
-  mode: NoteMode;
-}
-
-export type NoteBox = Pick<Note, "x" | "y" | "width" | "height">;
-
-/** Whether pressing on a chosen Note types in it or draws on it. */
-export type NoteMode = "type" | "draw";
-
-/** Nothing on it for the class to read. */
-export function isBlank(note: Pick<Note, "text" | "strokes">): boolean {
-  return note.text.trim() === "" && note.strokes.length === 0;
-}
+export * from "./note";
 
 /** Small enough to tuck in a corner, big enough to still read. */
 export const MIN_WIDTH = 0.12;
@@ -78,20 +46,6 @@ export function fitBox(box: NoteBox): NoteBox {
   };
 }
 
-function isNote(value: unknown): value is Note {
-  const note = value as Note;
-  return (
-    typeof note === "object" &&
-    note !== null &&
-    typeof note.id === "number" &&
-    ["x", "y", "width", "height"].every(
-      (key) => typeof note[key as keyof NoteBox] === "number",
-    ) &&
-    typeof note.text === "string" &&
-    Array.isArray(note.strokes)
-  );
-}
-
 function read(): Note[] {
   if (!browser) return [];
   try {
@@ -117,13 +71,7 @@ class Notes {
   }
 
   #save() {
-    if (!browser) return;
-    try {
-      if (this.all.length === 0) localStorage.removeItem(storageKey());
-      else localStorage.setItem(storageKey(), JSON.stringify(this.all));
-    } catch {
-      // Browsing privately: the Note still works, it just forgets on refresh.
-    }
+    classes.keep("notes", this.all.length === 0 ? null : this.all);
   }
 
   /**

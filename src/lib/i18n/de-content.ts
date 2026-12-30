@@ -265,6 +265,7 @@ export const deScenes = {
     "meter.goal":
       "Neue Entdeckungen erscheinen, solange die Lautstärke links von der Linie bleibt ({goal} %).",
     "collection.title": "Entdeckungen",
+    "collection.factHint": "Tippe eine Entdeckung an, um mehr zu erfahren.",
     "collection.spotted": "{class}: {seen} von {total} entdeckt",
     "collection.notSeen": "Noch nicht entdeckt",
     "collection.seen": "{count}× entdeckt",
