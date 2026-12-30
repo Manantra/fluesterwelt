@@ -42,7 +42,7 @@ const en = {
     "float.failed": "The floating window could not be opened.",
     "floating.title": "FlüsterWelt is floating",
     "floating.instructions":
-      "The scene is in its own window over your other tabs, and keeps listening to the room. Keep this tab open: the window's back-to-tab button brings it back here.",
+      "The scene is in its own window over your other tabs, and keeps listening to the room. Notes and a running Timer show there too, and are edited here. Keep this tab open: the window's back-to-tab button brings it back here.",
     "floating.return": "Bring FlüsterWelt back here",
     "start.shy": "Shh… these animals are shy!",
     "start.explain":
@@ -675,7 +675,7 @@ const es = {
     "float.failed": "No se pudo abrir la ventana flotante.",
     "floating.title": "FlüsterWelt está flotando",
     "floating.instructions":
-      "La escena está en su propia ventana sobre tus otras pestañas y sigue escuchando el aula. Deja esta pestaña abierta: el botón de la ventana para volver a la pestaña la trae de vuelta aquí.",
+      "La escena está en su propia ventana sobre tus otras pestañas y sigue escuchando el aula. Las notas y un temporizador en marcha también se ven allí, y se editan aquí. Deja esta pestaña abierta: el botón de la ventana para volver a la pestaña la trae de vuelta aquí.",
     "floating.return": "Traer FlüsterWelt de vuelta aquí",
     "start.shy": "Shh… ¡estos animales son tímidos!",
     "start.explain":
@@ -1280,7 +1280,7 @@ const fr = {
     "float.failed": "Impossible d’ouvrir la fenêtre flottante.",
     "floating.title": "FlüsterWelt est dans une fenêtre flottante",
     "floating.instructions":
-      "La scène est dans sa propre fenêtre au-dessus de vos autres onglets et continue d’écouter la classe. Gardez cet onglet ouvert : le bouton de retour à l’onglet de la fenêtre la ramène ici.",
+      "La scène est dans sa propre fenêtre au-dessus de vos autres onglets et continue d’écouter la classe. Les notes et un minuteur lancé y sont aussi visibles, et se modifient ici. Gardez cet onglet ouvert : le bouton de retour à l’onglet de la fenêtre la ramène ici.",
     "floating.return": "Ramener FlüsterWelt ici",
     "start.shy": "Chut… ces animaux sont timides !",
     "start.explain":

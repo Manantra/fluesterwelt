@@ -1,5 +1,8 @@
 # The Scene can float over the teacher's other tabs
 
+Partly superseded by ADR 0010: Notes and a started Timer now go along, just
+to be read.
+
 Teachers asked to keep the Scene up while they teach from slides or another
 site, so a button beside the Timer and Notes buttons moves the Scene into a
 Document Picture-in-Picture window that stays on top of every other window.

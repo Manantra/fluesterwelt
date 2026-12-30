@@ -9,6 +9,8 @@
    * the projector sends. The Note is moved by dragging its artwork or, once
    * chosen, its edge, which in Draw is the only way: the inside is for the
    * pen. Any corner resizes it.
+   *
+   * While the Scene floats it is `readonly`: only there to be read.
    */
 
   import { t } from "$lib/i18n/index.svelte";
@@ -21,30 +23,33 @@
   } from "$lib/notes/notes.svelte";
   import type { NoteLook } from "$lib/scenes";
   import { onMount } from "svelte";
+  import { ownSize } from "$lib/ui/ownSize";
   import EdgeGrips, { type Corner } from "../EdgeGrips.svelte";
 
   let {
     note,
     look,
-    selected,
-    chrome,
-    mode,
-    onselect,
-    onchange,
+    readonly = false,
+    selected = false,
+    chrome = false,
+    mode = "type",
+    onselect = () => {},
+    onchange = () => {},
     ondrag,
-    onremove,
+    onremove = () => {},
   }: {
     note: Note;
     look: NoteLook;
-    selected: boolean;
+    readonly?: boolean;
+    selected?: boolean;
     /** The grips and close button show; they go with the controls. */
-    chrome: boolean;
-    mode: NoteMode;
-    onselect: () => void;
-    onchange: (change: Partial<Omit<Note, "id">>) => void;
+    chrome?: boolean;
+    mode?: NoteMode;
+    onselect?: () => void;
+    onchange?: (change: Partial<Omit<Note, "id">>) => void;
     /** Where the Note is while being dragged, and `null` once it is let go. */
     ondrag?: (box: NoteBox | null) => void;
-    onremove: () => void;
+    onremove?: () => void;
   } = $props();
 
   let root: HTMLDivElement;
@@ -102,7 +107,8 @@
     if (!textEl || !writingBox) return;
     const maxWidth = writingBox.clientWidth;
     const maxHeight = writingBox.clientHeight;
-    let low = 8;
+    // The floating window can be tiny, and words cut off help nobody.
+    let low = readonly ? 3 : 8;
     let high = Math.max(low, maxHeight * 0.62);
     for (let i = 0; i < 12; i++) {
       const size = (low + high) / 2;
@@ -121,7 +127,7 @@
   });
 
   onMount(() => {
-    void document.fonts?.ready.then(fit);
+    void root.ownerDocument.fonts?.ready.then(fit);
   });
 
   /** The screen the Note is placed on, for turning pixels into fractions. */
@@ -215,7 +221,9 @@
   let live = $state<number[] | null>(null);
   let livePointer: number | null = null;
 
-  const penWidth = $derived(Math.max(3, Math.sqrt(width * height) * 0.014));
+  const penWidth = $derived(
+    Math.max(readonly ? 1 : 3, Math.sqrt(width * height) * 0.014),
+  );
 
   function pointIn(event: PointerEvent, rect: DOMRect): [number, number] {
     return [
@@ -289,9 +297,14 @@
 
 <div
   bind:this={root}
-  bind:clientWidth={width}
-  bind:clientHeight={height}
-  class="note pointer-events-auto absolute touch-none select-none"
+  {@attach ownSize((w, h) => {
+    width = w;
+    height = h;
+  })}
+  class={[
+    "note absolute touch-none select-none",
+    !readonly && "pointer-events-auto",
+  ]}
   data-note={note.id}
   style="left:{box.x * 100}%; top:{box.y * 100}%; width:{box.width *
     100}%; height:{box.height * 100}%; --ink:{look.inks[note.ink]};"
@@ -312,34 +325,38 @@
       style="left:{writing.left}px; top:{writing.top}px; width:{writing.right -
         writing.left}px; height:{writing.bottom - writing.top}px;"
     >
-      <!-- Pressing the words types in them rather than dragging the Note,
+      {#if readonly}
+        <div bind:this={textEl} class="note-text w-full text-center"></div>
+      {:else}
+        <!-- Pressing the words types in them rather than dragging the Note,
            once it is chosen. -->
-      <div
-        bind:this={textEl}
-        class="note-text w-full text-center"
-        class:cursor-text={selected}
-        class:select-text={selected}
-        contenteditable="plaintext-only"
-        role="textbox"
-        tabindex="0"
-        aria-multiline="true"
-        aria-label={t("notes.text")}
-        data-empty={empty}
-        data-placeholder={selected && chrome && !drawing
-          ? t("notes.placeholder")
-          : ""}
-        onpointerdown={(event) => {
-          if (selected) event.stopPropagation();
-        }}
-        onfocus={onselect}
-        oninput={() => {
-          onchange({ text: textEl!.innerText });
-          fit();
-        }}
-        onkeydown={(event) => {
-          if (event.key === "Escape") textEl!.blur();
-        }}
-      ></div>
+        <div
+          bind:this={textEl}
+          class="note-text w-full text-center"
+          class:cursor-text={selected}
+          class:select-text={selected}
+          contenteditable="plaintext-only"
+          role="textbox"
+          tabindex="0"
+          aria-multiline="true"
+          aria-label={t("notes.text")}
+          data-empty={empty}
+          data-placeholder={selected && chrome && !drawing
+            ? t("notes.placeholder")
+            : ""}
+          onpointerdown={(event) => {
+            if (selected) event.stopPropagation();
+          }}
+          onfocus={onselect}
+          oninput={() => {
+            onchange({ text: textEl!.innerText });
+            fit();
+          }}
+          onkeydown={(event) => {
+            if (event.key === "Escape") textEl!.blur();
+          }}
+        ></div>
+      {/if}
     </div>
   {/if}
 
