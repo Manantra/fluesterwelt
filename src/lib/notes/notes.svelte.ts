@@ -71,13 +71,7 @@ class Notes {
   }
 
   #save() {
-    if (!browser) return;
-    try {
-      if (this.all.length === 0) localStorage.removeItem(storageKey());
-      else localStorage.setItem(storageKey(), JSON.stringify(this.all));
-    } catch {
-      // Browsing privately: the Note still works, it just forgets on refresh.
-    }
+    classes.keep("notes", this.all.length === 0 ? null : this.all);
   }
 
   /**

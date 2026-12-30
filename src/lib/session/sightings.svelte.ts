@@ -44,12 +44,7 @@ class Sightings {
   record(sceneId: string, slug: string) {
     const id = key(sceneId, slug);
     this.#counts[id] = (this.#counts[id] ?? 0) + 1;
-    if (!browser) return;
-    try {
-      localStorage.setItem(storageKey(), JSON.stringify(this.#counts));
-    } catch {
-      // Browsing privately: the count still climbs, it just forgets on refresh.
-    }
+    classes.keep("sightings", this.#counts);
   }
 }
 

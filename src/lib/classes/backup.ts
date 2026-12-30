@@ -11,7 +11,13 @@
  * one is checked here before it is stored.
  */
 
-import { isNote, type Note, type Stroke } from "$lib/notes/note";
+import {
+  INKS,
+  isNote,
+  type Ink,
+  type Note,
+  type Stroke,
+} from "$lib/notes/note";
 import { SCENE_IDS, type SceneId } from "$lib/scenes/types";
 import { cleanName, type ClassInfo } from "./classList";
 
@@ -43,8 +49,11 @@ export interface Backup {
 /** Every part of a Class that goes into its backup. */
 export const PARTS = [...SCENE_IDS, "sightings", "arrived", "notes"] as const;
 
-/** Far more than a full school year of Notes and drawings. */
-export const MAX_BACKUP_BYTES = 5_000_000;
+/**
+ * Above anything the app can save, so every Backup it makes can be loaded:
+ * browsers keep about 5 million characters, each at most 3 bytes in a file.
+ */
+export const MAX_BACKUP_BYTES = 20_000_000;
 
 type Fields = Record<string, unknown>;
 
@@ -77,9 +86,10 @@ function creatures(value: unknown): SavedCreature[] {
 function isStroke(value: unknown): value is Stroke {
   return (
     isFields(value) &&
-    typeof value.ink === "string" &&
+    INKS.includes(value.ink as Ink) &&
     Array.isArray(value.points) &&
     value.points.length >= 2 &&
+    value.points.length % 2 === 0 &&
     value.points.every(Number.isFinite)
   );
 }
@@ -152,6 +162,9 @@ function fingerprint(data: ClassData): string {
   );
 }
 
+/** A Class that has kept nothing yet, so a copy of it would be pointless. */
+const NOTHING_KEPT = fingerprint({});
+
 /**
  * Which Classes to add. One already here just as it was saved is skipped,
  * whatever it is called now; one that has changed since is added beside it as
@@ -171,15 +184,13 @@ export function planRestore(
       add.push(saved);
       continue;
     }
+    // Told by what it holds, since the teacher can rename a copy.
     const print = fingerprint(saved.data);
-    const name = copyName(saved.name);
-    const already = here.some(
-      (info) =>
-        (info === own || info.name === name) &&
-        fingerprint(info.data) === print,
-    );
+    const already =
+      print === NOTHING_KEPT ||
+      here.some((info) => fingerprint(info.data) === print);
     if (already) same += 1;
-    else add.push({ ...saved, id: freshId(), name });
+    else add.push({ ...saved, id: freshId(), name: copyName(saved.name) });
   }
   return { add, same };
 }

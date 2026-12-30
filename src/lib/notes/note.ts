@@ -44,8 +44,8 @@ export function isNote(value: unknown): value is Note {
     typeof note === "object" &&
     note !== null &&
     typeof note.id === "number" &&
-    ["x", "y", "width", "height"].every(
-      (key) => typeof note[key as keyof NoteBox] === "number",
+    ["x", "y", "width", "height"].every((key) =>
+      Number.isFinite(note[key as keyof NoteBox]),
     ) &&
     typeof note.text === "string" &&
     Array.isArray(note.strokes)

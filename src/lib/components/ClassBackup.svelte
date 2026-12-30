@@ -23,7 +23,7 @@
   }
 
   function save() {
-    const file = new Blob([JSON.stringify(classes.backup(), null, 2)], {
+    const file = new Blob([JSON.stringify(classes.backup())], {
       type: "application/json",
     });
     const url = URL.createObjectURL(file);

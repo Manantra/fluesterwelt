@@ -78,12 +78,19 @@ function load(): ClassList {
   }
 }
 
+/**
+ * What the browser had no room for, by storage key. It is still on screen, so
+ * a Backup has to hold it too.
+ */
+const unsaved: Record<string, string> = {};
+
 /** What a Class has kept so far; a part that cannot be read is left out. */
 function keptBy(classId: string): ClassData {
   const kept: Record<string, unknown> = {};
   for (const part of PARTS) {
     try {
-      const saved = localStorage.getItem(prefix(classId) + part);
+      const key = prefix(classId) + part;
+      const saved = unsaved[key] ?? localStorage.getItem(key);
       if (saved !== null) kept[part] = JSON.parse(saved);
     } catch {
       // Damaged: the app does not show it either.
@@ -112,6 +119,24 @@ class Classes {
     return prefix(this.currentId) + part;
   }
 
+  /**
+   * Remembers `part` of the Class on screen, or forgets it if null. Where the
+   * browser cannot (browsing privately, or out of room), the app carries on
+   * and only a refresh loses it.
+   */
+  keep(part: string, value: unknown) {
+    if (!browser) return;
+    const key = this.storageKey(part);
+    delete unsaved[key];
+    const json = JSON.stringify(value);
+    try {
+      if (value === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, json);
+    } catch {
+      if (value !== null) unsaved[key] = json;
+    }
+  }
+
   select(id: string) {
     this.#set(selectClass(this.#latest(), id));
   }
@@ -128,8 +153,11 @@ class Classes {
   remove(id: string) {
     this.#set(removeClass(this.#latest(), id, newId()));
     if (!browser) return;
+    const doomed = prefix(id);
+    for (const key of Object.keys(unsaved)) {
+      if (key.startsWith(doomed)) delete unsaved[key];
+    }
     try {
-      const doomed = prefix(id);
       const keys = Array.from({ length: localStorage.length }, (_, index) =>
         localStorage.key(index),
       );

@@ -76,6 +76,24 @@ describe("parseBackup", () => {
     });
   });
 
+  it("leaves out drawings and notes that could not be shown", () => {
+    const stroke = note.strokes[0];
+    const strokes = [
+      stroke,
+      { ...stroke, ink: "purple" },
+      { ...stroke, points: [0.1, 0.2, 0.3] },
+    ];
+    // 1e400 is valid JSON, and reads as Infinity.
+    const file = text({
+      ...backup,
+      classes: [
+        { id: "a", name: "3a", data: { notes: [{ ...note, strokes }, note] } },
+      ],
+    }).replace(/"x":0.1(?!.*"x":0.1)/, '"x":1e400');
+    expect(file).toContain("1e400");
+    expect(parseBackup(file)?.classes[0].data).toEqual({ notes: [note] });
+  });
+
   it("never lists the same Class twice", () => {
     const classes = [backup.classes[0], backup.classes[0]];
     expect(parseBackup(text({ ...backup, classes }))?.classes).toHaveLength(1);
@@ -110,9 +128,9 @@ describe("planRestore", () => {
 });
 
 describe("restoring the same file again", () => {
-  it("does not add a second copy", () => {
+  it("does not add a second copy, whatever the first is called now", () => {
     const changed = { ...backup.classes[0], data: { arrived: 9 } };
-    const copy = { id: "fresh", name: "3a (Kopie)", data };
+    const copy = { id: "fresh", name: "3a alt", data };
     const plan = planRestore(
       [changed, copy],
       backup,
@@ -158,6 +176,27 @@ describe("the teacher's Classes", () => {
     expect(JSON.parse(storage.getItem(`${PREFIX}a:notes`)!)).toEqual([note]);
     expect(storage.getItem(`${PREFIX}a:arrived`)).toBe("1");
     expect(classes.restore(saved, String)).toEqual({ added: 0, same: 1 });
+  });
+
+  it("are saved with what the browser had no room for", () => {
+    const setItem = storage.setItem;
+    storage.setItem = () => {
+      throw new Error("QuotaExceededError");
+    };
+    try {
+      classes.keep("arrived", 7);
+    } finally {
+      storage.setItem = setItem;
+    }
+    expect(storage.getItem(`${PREFIX}a:arrived`)).toBe("1");
+    expect(classes.backup().classes[0].data.arrived).toBe(7);
+    // Once there is room again, what is stored counts.
+    classes.keep("arrived", 8);
+    expect(storage.getItem(`${PREFIX}a:arrived`)).toBe("8");
+    expect(classes.backup().classes[0].data.arrived).toBe(8);
+    classes.keep("arrived", null);
+    expect(storage.getItem(`${PREFIX}a:arrived`)).toBeNull();
+    expect(classes.backup().classes[0].data.arrived).toBeUndefined();
   });
 
   it("are left as they were when there is no room", () => {
