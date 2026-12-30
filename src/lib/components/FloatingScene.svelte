@@ -4,8 +4,9 @@
    * window they can size to anything from a corner of the slides to most of
    * the screen. See docs/adr/0008-float-over-other-tabs.md.
    *
-   * Only what the class watches comes along: the Scene, and the Noise Meter
-   * and arrival counter if the teacher turned them on. Of the controls, only
+   * Only what the class watches comes along: the Scene, the Notes, a Timer
+   * that has been started, and the Noise Meter and arrival counter if the
+   * teacher turned them on, all just to be read. Of the controls, only
    * pausing does, for an announcement mid-lesson; everything else waits in
    * the tab, which the window's own back-to-tab button returns to.
    *
@@ -15,8 +16,11 @@
 
   import type { App } from "$lib/app.svelte";
   import { t } from "$lib/i18n/index.svelte";
+  import { isBlank, notes } from "$lib/notes/notes.svelte";
   import { settings } from "$lib/settings/settings.svelte";
   import ArrivalCounter from "./ArrivalCounter.svelte";
+  import FloatingTimer from "./FloatingTimer.svelte";
+  import NoteView from "./notes/NoteView.svelte";
   import PausedPill from "./PausedPill.svelte";
   import Scene from "./Scene.svelte";
   import ScreenMeter from "./ScreenMeter.svelte";
@@ -68,6 +72,19 @@
     fleeing={app.session.fleeing}
     ondepart={(id) => app.session.depart(id)}
   />
+
+  <div class="notes-layer pointer-events-none absolute inset-0 z-30">
+    {#each notes.all.filter((note) => !isBlank(note)) as note (note.id)}
+      <NoteView {note} look={app.scene.note} readonly />
+    {/each}
+  </div>
+
+  <!-- Clear of the Noise Meter above it and the buttons below. -->
+  {#if app.timer.open && app.timer.status !== "idle"}
+    <div class="pointer-events-none absolute inset-x-2 top-14 bottom-14 z-30">
+      <FloatingTimer timer={app.timer} {controlsVisible} />
+    </div>
+  {/if}
 
   {#if app.paused || settings.showMeter}
     <!-- The page's root font size follows the window's (layout.css), so

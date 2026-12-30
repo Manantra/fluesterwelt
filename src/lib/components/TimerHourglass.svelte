@@ -8,6 +8,7 @@
    * rather than in the Timer's quarter-second steps.
    */
 
+  import { cancelFrame, requestFrame } from "$lib/frames";
   import type { ClassTimer } from "$lib/timer/timer.svelte";
   import { untrack } from "svelte";
 
@@ -81,10 +82,10 @@
     let frame = 0;
     const step = () => {
       now = Date.now();
-      frame = requestAnimationFrame(step);
+      frame = requestFrame(step);
     };
     step();
-    return () => cancelAnimationFrame(frame);
+    return () => cancelFrame(frame);
   });
   const elapsed = $derived(timer.elapsedAt(now));
 
